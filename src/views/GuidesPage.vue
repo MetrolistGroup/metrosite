@@ -48,6 +48,16 @@ const reviewDate = new Intl.DateTimeFormat('en-US', {
         <section v-for="section in guide.sections" :key="section.id" :aria-labelledby="section.id">
           <h2 :id="section.id" tabindex="-1">{{ section.heading }}</h2>
           <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
+          <div v-if="section.warning" class="guides-page__warning" role="note">
+            <p class="guides-page__warning-label">Important</p>
+            <p>{{ section.warning }}</p>
+          </div>
+          <ol v-if="section.steps?.length" class="guides-page__steps">
+            <li v-for="step in section.steps" :key="step">{{ step }}</li>
+          </ol>
+          <ul v-if="section.points?.length" class="guides-page__points">
+            <li v-for="point in section.points" :key="point">{{ point }}</li>
+          </ul>
           <ul v-if="section.links?.length" class="guides-page__sources" aria-label="Sources">
             <li v-for="link in section.links" :key="link.href"><a :href="link.href">{{ link.label }}</a></li>
           </ul>
@@ -206,6 +216,43 @@ const reviewDate = new Intl.DateTimeFormat('en-US', {
 
 .guides-page__document p + p {
   margin-top: 18px;
+}
+
+.guides-page__warning {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.guides-page__warning-label {
+  color: var(--md-sys-color-tertiary);
+  font: var(--md-sys-typescale-label-large);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  margin-bottom: 6px;
+}
+
+.guides-page__warning p:last-child {
+  margin-top: 0;
+  color: var(--md-sys-color-on-surface);
+}
+
+.guides-page__steps,
+.guides-page__points {
+  margin-top: 20px;
+  padding-left: 24px;
+  color: var(--md-sys-color-on-surface-variant);
+  line-height: 1.7;
+}
+
+.guides-page__steps li + li,
+.guides-page__points li + li {
+  margin-top: 10px;
+}
+
+.guides-page__steps li::marker {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
 }
 
 .guides-page__sources {

@@ -7,46 +7,55 @@ export const LIBRARY_GUIDES: readonly Guide[] = [
     heading: 'How to listen offline with Metrolist',
     meta: {
       title: 'Offline YouTube Music listening with Metrolist',
-      description: 'How to download songs and playlists for offline playback in Metrolist, the difference between downloads and cache, and what happens when you switch devices.',
+      description: 'Step-by-step guide to downloading songs and playlists in Metrolist, how downloads differ from cache, and how to avoid losing offline tracks.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Save your songs before you head out of range. Completed downloads play offline on Android, iOS, and desktop, as long as they finish on the device you’re actually taking with you.',
+    intro: 'Download your songs before you leave Wi-Fi or cell service. Once a download finishes, it plays offline on Android, iPhone, iPad, or desktop.',
     sections: [
       {
         id: 'save-the-audio',
-        heading: 'Download while you’re online',
+        heading: 'Download songs before you go offline',
         paragraphs: [
-          'Tap the download button on any song, album, or playlist while you have a connection, and let the downloads finish completely before disconnecting.',
-          'Before a flight or long train ride, flick on airplane mode and test a couple of tracks. Downloads live on the device where you saved them, so downloading a playlist on your laptop won’t put the audio on your phone.',
+          'Downloads stay only on the device where you save them. Downloading a playlist on your laptop will not put those songs on your phone.',
+        ],
+        steps: [
+          'Connect to Wi-Fi or mobile data and open the song, album, or playlist you want.',
+          'Tap the Download button and wait until every track finishes.',
+          'Before a flight or road trip, turn on airplane mode and play two or three downloaded tracks to be sure they saved cleanly.',
         ],
         links: [{ label: 'Metrolist offline playback FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'downloads-and-cache',
-        heading: 'Downloads vs. playback cache',
+        heading: 'Downloads vs cache (do not rely on cache for trips)',
         paragraphs: [
-          'Metrolist can cache songs as you play them so repeat listens load faster. Still, don’t rely on the cache for a trip: if you skipped a song halfway through, the whole track might not be saved.',
-          'Use actual downloads for anything you know you’ll want offline. Keep an eye on free storage before downloading huge playlists, and remember that clearing app data or uninstalling Metrolist wipes saved files too.',
+          'Metrolist keeps two kinds of saved audio, and they behave very differently when you have no signal.',
         ],
-        links: [{ label: 'Metrolist offline listening overview', href: 'https://metrolist.cc/#features' }],
+        points: [
+          'Downloads save the full song on purpose so it stays available offline.',
+          'Cache only holds audio from songs you recently played so repeat plays load faster. If you skipped a song halfway through, the rest of the track may be missing.',
+          'Check that you have enough free storage before downloading big playlists.',
+        ],
+        warning: 'Uninstalling Metrolist or tapping "Clear storage / Clear data" in phone settings deletes all your downloaded songs.',
+        links: [{ label: 'Metrolist features', href: 'https://metrolist.cc/#features' }],
       },
       {
         id: 'moving-a-library',
-        heading: 'Re-downloading after a device transfer',
+        heading: 'What happens when you switch phones or computers',
         paragraphs: [
-          'A Metrolist backup moves your playlists, library, and supported settings, not the downloaded audio files themselves. Once you restore on a new phone or computer, download the tracks you want offline there.',
-          'Before restoring, back up the destination device if it already has a library you want to keep, since restoring overwrites it. Keep your backup file private too, because it can include account credentials.',
+          'A Metrolist backup file copies your playlists, library, and settings, not the downloaded MP3 or audio files. After you restore a backup on a new device, download the playlists you want offline there.',
+          'Back up the new device first if it already has playlists you want to keep, because restoring replaces its library. Keep backup files private since they can contain account credentials.',
         ],
         links: [{ label: 'What a Metrolist backup includes', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'quality-and-access',
-        heading: 'Audio quality and failed downloads',
+        heading: 'If a download fails or sounds lower quality',
         paragraphs: [
-          'Because tracks stream from YouTube Music, a download can fail if a song isn’t available in your region or your connection drops. Retry any failed tracks while you’re still online so you don’t get stuck with a half-ready playlist.',
-          'Higher Premium-only audio quality still requires your own YouTube Music Premium subscription. Metrolist doesn’t bypass DRM or unlock paid tiers.',
+          'Songs come directly from YouTube Music, so a track can fail to download if your internet drops or if YouTube blocks that song in your country. Retry failed tracks while you are still online.',
+          'Higher Premium-only audio quality still requires your own YouTube Music Premium account. Metrolist does not bypass DRM or unlock paid tiers.',
         ],
-        links: [{ label: 'Metrolist media and Premium notice', href: 'https://metrolist.cc/faq' }],
+        links: [{ label: 'Metrolist FAQ', href: 'https://metrolist.cc/faq' }],
       },
     ],
   },
@@ -55,38 +64,52 @@ export const LIBRARY_GUIDES: readonly Guide[] = [
     heading: 'Import Spotify playlists into Metrolist',
     meta: {
       title: 'How to import Spotify playlists into Metrolist',
-      description: 'Bring a Spotify playlist into Metrolist with a share link, check how the tracks matched on YouTube Music, and save it for offline listening.',
+      description: 'Step-by-step instructions to copy a Spotify playlist into Metrolist with a share link, fix mismatched songs, and download it for offline play.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Head to Settings > Backup & import in Metrolist and paste a Spotify playlist link. Metrolist reads the tracklist and looks up each song on YouTube Music. It’s quick to run, though worth a quick listen afterward to catch any mismatched versions.',
+    intro: 'You can copy any public Spotify playlist into Metrolist by pasting its share link. Metrolist reads the song list and looks up each track on YouTube Music.',
     sections: [
       {
         id: 'copy-the-link',
-        heading: 'Copy the playlist link',
+        heading: 'Copy the playlist link from Spotify',
         paragraphs: [
-          'In Spotify, hit Share on the playlist itself (not a single song inside it) and copy the link.',
-          'Metrolist needs to be able to read that link to pull the tracklist. If your playlist is private, the URL importer may not be able to reach it. Only switch it to public if you’re comfortable sharing it.',
+          'Make sure you copy the link to the whole playlist, not a single song inside it.',
+        ],
+        steps: [
+          'Open the playlist in Spotify.',
+          'Make sure the playlist is set to Public (Metrolist cannot read private Spotify playlists). Only switch it to public if you are fine with the link being readable.',
+          'Tap Share, then Copy link.',
         ],
         links: [{ label: 'Metrolist Spotify import FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'run-the-import',
-        heading: 'Run the import in Metrolist',
+        heading: 'Paste the link into Metrolist',
         paragraphs: [
-          'Open Settings > Backup & import, pick the playlist import option, and paste your Spotify link. Stay online while Metrolist searches YouTube Music for each song; big playlists take a little longer than short ones.',
-          'If an import stops partway through, check what made it into your library before running it again so you don’t end up with duplicates.',
+          'Keep your internet connection on while Metrolist searches YouTube Music for each song. Big playlists with hundreds of tracks take a few minutes.',
+        ],
+        steps: [
+          'Open Metrolist and go to Settings > Backup & import.',
+          'Choose the playlist import option and paste your Spotify link.',
+          'Wait for the import to finish before starting it again.',
+        ],
+        points: [
+          'If the import stops halfway, open your library first to see what already imported so you do not create duplicate playlists.',
         ],
         links: [{ label: 'Metrolist library and import FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'check-the-recordings',
-        heading: 'Spot-check the matches',
+        heading: 'Check for wrong versions or missing tracks',
         paragraphs: [
-          'Skim the artist, title, and song length on a few tracks. Sometimes a song pulls a live take, remix, or music video instead of the studio cut. If one’s off, just search and swap it manually.',
-          'Missing a few tracks? They might not be on YouTube Music in your country, or they might be local MP3s sitting in your Spotify playlist that aren’t in any streaming catalog.',
+          'Because Metrolist searches YouTube Music by song name and artist, automatic matching is fast but not 100% perfect.',
+        ],
+        points: [
+          'Skim a few songs to make sure Metrolist did not pick a live version, remix, or music video instead of the studio track. Swap any wrong match manually.',
+          'Missing tracks usually mean the song is not on YouTube Music in your country, or it was a local audio file on your computer that Spotify cannot share online.',
         ],
         links: [
-          { label: 'Metrolist import matching FAQ', href: 'https://metrolist.cc/faq' },
+          { label: 'Metrolist import FAQ', href: 'https://metrolist.cc/faq' },
           { label: 'Spotify local files help', href: 'https://support.spotify.com/us/article/local-files/' },
         ],
       },
@@ -94,10 +117,10 @@ export const LIBRARY_GUIDES: readonly Guide[] = [
         id: 'after-importing',
         heading: 'Download it if you want it offline',
         paragraphs: [
-          'Once the tracklist looks good, hit download in Metrolist if you want it offline. Importing only copies the tracklist; it doesn’t pull audio files from Spotify or carry over a Spotify subscription.',
-          'The import is a one-time copy. Edits you make later on Spotify won’t show up in Metrolist, so hang onto your original playlist until you’re happy with the new one.',
+          'Importing only copies the list of songs. It does not copy audio files from Spotify or keep the playlist synced later.',
+          'If you want the playlist offline, tap Download on the new playlist inside Metrolist. Keep your original Spotify playlist around until you are happy with the imported copy.',
         ],
-        links: [{ label: 'Metrolist offline playback FAQ', href: 'https://metrolist.cc/faq' }],
+        links: [{ label: 'How offline downloads work', href: 'https://metrolist.cc/guides/metrolist-offline-downloads' }],
       },
     ],
   },
@@ -106,35 +129,45 @@ export const LIBRARY_GUIDES: readonly Guide[] = [
     heading: 'Use YouTube Music in Metrolist without a Google account',
     meta: {
       title: 'YouTube Music without a Google account · Metrolist',
-      description: 'What works in Metrolist with no Google sign-in, when signing in is useful, and what network requests still happen behind the scenes.',
+      description: 'What works in Metrolist without logging in, when signing in is worth it, and what YouTube still sees when you stream.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'You don’t need a Google account to use Metrolist. Search, play songs, listen in the background, and download tracks right out of the box, and only sign in if you want your existing YouTube Music playlists.',
+    intro: 'You do not need a Google account to use Metrolist. Open the app, search for songs, listen with your screen off, and download tracks right away.',
     sections: [
       {
         id: 'start-listening',
-        heading: 'Start listening right away',
+        heading: 'What works without signing in',
         paragraphs: [
-          'Open Metrolist and search for whatever you want to hear. Everything from background playback to offline downloads works without signing into Google.',
-          'You still need an internet connection to search, stream, and download. Streams come straight from YouTube Music, so regional blocks or age/account restrictions still apply.',
+          'Almost every core feature works out of the box with no login.',
         ],
-        links: [{ label: 'Metrolist sign-in and playback FAQ', href: 'https://metrolist.cc/faq' }],
+        points: [
+          'Search for songs, albums, artists, and podcasts.',
+          'Play music without ads, even with your screen locked.',
+          'Save local playlists and download tracks for offline listening.',
+          'Use synced lyrics, Listen Together rooms, and audio controls.',
+          'You still need internet to search and stream, and YouTube region or age restrictions still apply.',
+        ],
+        links: [{ label: 'Metrolist sign-in FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'when-sign-in-helps',
-        heading: 'When signing in is worth it',
+        heading: 'When signing in is useful',
         paragraphs: [
-          'Sign in if you want your YouTube Music playlists, liked songs, albums, and artists to show up automatically. Your local Metrolist library stays separate, so if you ever switch phones or move to desktop, export a backup in Settings > Backup & import.',
-          'Just back up the destination device first (restoring overwrites its library and skips downloaded audio), and keep backup files private since they can contain credentials.',
+          'Sign in with Google only if you want your existing YouTube Music playlists, liked songs, and subscriptions to appear automatically, or if you have YouTube Music Premium and want Premium-only audio quality.',
+          'If you stay signed out, your playlists live on your device only. Use Settings > Backup & import to copy them to a new phone or computer. Remember that backups skip downloaded audio files, restoring overwrites the destination library, and backup files should stay private.',
         ],
-        links: [{ label: 'Accounts and backups in the FAQ', href: 'https://metrolist.cc/faq' }],
+        links: [{ label: 'Accounts and backups FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'privacy',
-        heading: 'No account doesn’t mean invisible',
+        heading: 'No account does not mean anonymous',
         paragraphs: [
-          'Even signed out, your device still talks to YouTube and Google to search and stream music, which means they still see normal connection details like your IP address. Skipping sign-in keeps your account separate, not anonymous.',
-          'Lyrics providers and optional integrations (like Discord or Last.fm) only get requests when you actually use them. Optional Sentry crash reporting is off by default and only turns on if you opt in. Everything is spelled out in our privacy policy.',
+          'Skipping Google sign-in keeps your Google account separate from what you listen to, but it does not hide your connection.',
+        ],
+        points: [
+          'Your device still connects directly to YouTube to search and stream music, so YouTube and Google see normal network details like your IP address.',
+          'Lyrics providers and optional extras like Discord or Last.fm only receive requests if you use them.',
+          'Optional Sentry crash reports are off by default unless you turn them on.',
         ],
         links: [
           { label: 'Metrolist privacy policy', href: 'https://metrolist.cc/privacy' },
@@ -143,10 +176,10 @@ export const LIBRARY_GUIDES: readonly Guide[] = [
       },
       {
         id: 'premium-and-account-risk',
-        heading: 'Premium audio and account risk',
+        heading: 'Account risk if you do sign in',
         paragraphs: [
-          'Metrolist plays YouTube Music without ads, even with the screen off, but Premium-only audio quality still requires your own YouTube Music Premium subscription.',
-          'If you do decide to sign in, keep in mind that third-party clients may violate YouTube’s Terms of Service. Open-source code lets you verify what the app does, not guarantee how YouTube treats third-party access.',
+          'If you choose to sign in with Google, keep in mind that third-party apps may violate YouTube\'s Terms of Service. Open-source code lets you see what Metrolist sends, not guarantee how YouTube treats third-party clients.',
+          'Premium-only audio quality always requires your own YouTube Music Premium subscription.',
         ],
         links: [{ label: 'YouTube Terms of Service', href: 'https://www.youtube.com/static?template=terms' }],
       },

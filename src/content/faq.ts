@@ -23,8 +23,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     topic: 'installation',
     question: 'Can I move over from the original Metrolist app?',
-    guide: { label: 'Switching to Metrolist KMP on Android', href: '/guides/best-youtube-music-client-android-2026#switching-apps' },
-    answer: 'Yes. Just make a backup in the original Android app first. Current KMP builds install separately alongside it, so install the KMP app, restore your backup, and keep the original until you’ve checked your library.',
+    guide: { label: 'Upgrading from Metrolist 13.x on Android', href: '/guides/best-youtube-music-client-android-2026#switching-apps' },
+    answer: 'Yes. Make a backup in the original Android app first, then install the new official APK right over it to update in place. Do not uninstall 13.x first, because uninstalling deletes offline downloads that backups do not include. Only uninstall and restore your backup if Android refuses to update due to a mismatched signing key.',
   },
   {
     topic: 'library',

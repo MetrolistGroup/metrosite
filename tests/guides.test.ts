@@ -61,6 +61,12 @@ test('articles have content, safe unique anchors, and official HTTPS sources', (
       for (const paragraph of section.paragraphs) {
         expect(paragraph.trim().length).toBeGreaterThan(0)
       }
+      if (section.warning !== undefined) expect(section.warning.trim().length).toBeGreaterThan(0)
+      for (const list of [section.steps, section.points]) {
+        if (!list) continue
+        expect(list.length).toBeGreaterThan(0)
+        for (const item of list) expect(item.trim().length).toBeGreaterThan(0)
+      }
       expect(section.links?.length).toBeGreaterThan(0)
       for (const link of section.links ?? []) {
         expect(link.label.trim().length).toBeGreaterThan(0)
@@ -111,4 +117,11 @@ test('source review date is a real calendar date and publisher and account risks
   expect(GUIDE_DISCLOSURE).toContain('Written by the Metrolist project')
   expect(GUIDE_DISCLOSURE).toMatch(/Terms of Service.*account risks/)
   expect(JSON.stringify([GUIDE_INDEX_META, GUIDE_DISCLOSURE, GUIDES])).not.toMatch(/wear\s*os/i)
+  const androidGuide = GUIDES.find(guide => guide.slug === 'best-youtube-music-client-android-2026')!
+  const switching = androidGuide.sections.find(section => section.id === 'switching-apps')!
+  expect(JSON.stringify(GUIDES)).not.toMatch(/install separately|side by side as a separate app/i)
+  expect(switching.warning).toMatch(/do not uninstall/i)
+  expect(switching.warning).toMatch(/offline downloaded songs/i)
+  expect(switching.steps?.join(' ')).toMatch(/backup/i)
+  expect(switching.steps?.join(' ')).toMatch(/Update/)
 })

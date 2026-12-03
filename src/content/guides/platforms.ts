@@ -7,26 +7,35 @@ export const PLATFORM_GUIDES: readonly Guide[] = [
     heading: 'Best YouTube Music client for Android in 2026',
     meta: {
       title: 'Best YouTube Music client for Android in 2026 · Metrolist',
-      description: 'Why we recommend Metrolist on Android in 2026, when ArchiveTune, ViTune, InnerTune, or SimpMusic fit better, and how to switch safely.',
+      description: 'How to install or safely upgrade Metrolist on Android without losing offline downloads, and when another Android app fits better.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'If you want ad-free background play, offline downloads, and Listen Together rooms on Android (plus matching iOS and desktop apps), Metrolist is our pick. If you also play lots of local MP3 or FLAC files on your phone, take a look at ArchiveTune and ViTune too.',
+    intro: 'If you want ad-free background play, offline downloads, and Listen Together rooms on Android, start with Metrolist. If you also play lots of MP3 or FLAC files stored on your phone, check out ArchiveTune or ViTune.',
     sections: [
       {
         id: 'why-metrolist',
-        heading: 'Why we built Metrolist this way',
+        heading: 'What Metrolist does on Android',
         paragraphs: [
-          'Metrolist plays songs and videos from YouTube Music without ad breaks, keeps playing when your screen is off, and lets you save tracks for offline trips. It runs on Android 7 and newer, and you don’t have to sign in.',
-          'Listen Together is a big perk if you like sharing music: start a room, send a link, and everyone stays in sync. And because we also ship Windows, macOS, and Linux builds, you get the same feel on your computer. Just remember that local libraries move via manual backup and restore rather than automatic cloud sync.',
+          'Metrolist runs on Android 7 and newer. You can open it and start playing music right away without signing in to Google.',
         ],
-        links: [{ label: 'Metrolist features and platform FAQ', href: 'https://metrolist.cc/faq' }],
+        points: [
+          'No ads, and music keeps playing when you lock your screen or switch apps.',
+          'Download songs and playlists to listen offline.',
+          'Listen Together rooms let you and friends play the same track in sync.',
+          'Matching apps exist for iPhone, iPad, Windows, macOS, and Linux, though libraries move by manual backup instead of automatic cloud sync.',
+        ],
+        links: [{ label: 'Metrolist FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'other-android-choices',
-        heading: 'When another Android app makes more sense',
+        heading: 'When another Android app fits better',
         paragraphs: [
-          'ArchiveTune and ViTune both let you play local audio files straight from your phone’s storage alongside YouTube Music. ArchiveTune also adds crossfade and extra player styles, which makes it appealing if you already keep a big offline collection on your device.',
-          'InnerTune is a great Material 3 option with downloads, synced lyrics, tempo and pitch tweaks, and Android Auto. SimpMusic adds listening stats, word-by-word lyrics, desktop builds, and Metrolist-compatible Listen Together rooms. Check its Full (with crash reporting) and FOSS variants before installing.',
+          'Metrolist is built around YouTube Music. If you need something else, these open-source Android apps cover other niches.',
+        ],
+        points: [
+          'ArchiveTune and ViTune play MP3 and FLAC files stored on your phone alongside YouTube Music. ArchiveTune also adds crossfade and extra player styles.',
+          'InnerTune is a simple Material 3 Android player with downloads, synced lyrics, speed and pitch controls, and Android Auto.',
+          'SimpMusic adds listening stats, word-by-word lyrics, and desktop builds. Check its Full (includes crash reporting) and FOSS variants before installing.',
         ],
         links: [
           { label: 'ArchiveTune on GitHub', href: 'https://github.com/rukamori/ArchiveTune' },
@@ -37,18 +46,32 @@ export const PLATFORM_GUIDES: readonly Guide[] = [
       },
       {
         id: 'switching-apps',
-        heading: 'Back up before you switch',
+        heading: 'How to install or upgrade from Metrolist 13.x without losing downloads',
         paragraphs: [
-          'Grab Metrolist from this site or our official GitHub releases. Moving over from the original Android version of Metrolist? Make a backup there first. Newer KMP builds install side by side as a separate app, so restore your backup in the new app and make sure your library looks right before uninstalling the old one.',
-          'Bringing playlists from Spotify? The importer looks up matching tracks on YouTube Music. It’s a one-time snapshot rather than a live sync, so skim through a few songs to make sure the matches are right.',
+          'Metrolist 14.x uses the same Android package ID (com.metrolist.music) as Metrolist 13.x. That means upgrading from 13.x is a normal update right over your existing app, not a separate second app.',
         ],
-        links: [{ label: 'Metrolist install and import FAQ', href: 'https://metrolist.cc/faq' }],
+        warning: 'Do not uninstall Metrolist 13.x before updating. Uninstalling deletes your offline downloaded songs, and Metrolist backup files do not save downloaded audio.',
+        steps: [
+          'Open your current Metrolist app, go to Settings > Backup & import, and save a backup file to your phone storage as a safety net.',
+          'Download Metrolist.apk from metrolist.cc or our official GitHub Releases page (not the Play Store).',
+          'Tap the downloaded APK and choose Update. If Android asks, allow your browser or file manager to install apps.',
+          'Open Metrolist after it finishes. Your library, likes, lyrics, and offline downloads stay intact.',
+        ],
+        points: [
+          'If Android says "App not installed" or refuses to update, your old copy was signed with a different key (for example, a debug build or a third-party store build). Only in that case, check that your backup file is saved outside the app, uninstall the old copy (you will need to re-download offline songs), install the official APK, and restore your backup.',
+          'Coming from Spotify instead? Paste a public Spotify playlist link in Settings > Backup & import. It makes a one-time copy by matching songs on YouTube Music, so check a few tracks afterward.',
+        ],
+        links: [
+          { label: 'Official Android install docs', href: 'https://github.com/MetrolistGroup/Metrolist/blob/main/docs/install/android.md' },
+          { label: 'Metrolist install and backup FAQ', href: 'https://metrolist.cc/faq' },
+        ],
       },
       {
         id: 'service-limits',
-        heading: 'A quick note on YouTube’s limits',
+        heading: 'Good to know before you switch',
         paragraphs: [
-          'Every third-party client relies on YouTube Music under the hood. Upstream changes can occasionally break playback until an update lands, and using third-party apps may violate YouTube’s Terms of Service. Open source lets you check the code, not avoid account rules, and Premium-only audio quality still requires your own YouTube Music Premium subscription.',
+          'Every third-party YouTube Music app depends on YouTube. Changes on YouTube\'s side can temporarily break playback until a new app update comes out.',
+          'Using a third-party app may violate YouTube\'s Terms of Service. Open source lets anyone inspect the code, not promise how YouTube treats your account. Premium-only audio quality still requires your own YouTube Music Premium subscription.',
         ],
         links: [{ label: 'YouTube Terms of Service', href: 'https://www.youtube.com/static?template=terms' }],
       },
@@ -59,51 +82,90 @@ export const PLATFORM_GUIDES: readonly Guide[] = [
     heading: 'YouTube Music desktop clients for Windows, macOS, and Linux',
     meta: {
       title: 'YouTube Music desktop clients · Windows, macOS, and Linux',
-      description: 'How to pick and install the right Metrolist desktop build on Windows, Mac, or Linux, plus how SimpMusic, Spotube, and FreeTube compare.',
+      description: 'Step-by-step instructions to pick the right Metrolist download for Windows, Mac, or Linux, move your library over, and compare other desktop players.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Metrolist runs natively on Windows 10+, macOS 15+, and Linux, with builds for both x64 and ARM64 (Apple silicon and Intel on Mac). You can listen without signing in and save tracks for offline playback.',
+    intro: 'Metrolist has native desktop apps for Windows 10+, macOS 15+, and Linux. You can play music right away without signing in and download tracks for offline listening.',
     sections: [
       {
         id: 'windows',
-        heading: 'Windows: installer or portable ZIP',
+        heading: 'Install on Windows',
         paragraphs: [
-          'Open the download window and pick Windows. The EXE installer sets everything up and drops Metrolist into your Start menu. Prefer a portable copy? Grab the ZIP, unzip it into a folder first, and run Metrolist from inside instead of launching it from the zipped preview.',
+          'Most Windows PCs use the x64 build. Pick ARM64 only if you know your laptop has a Snapdragon or ARM chip.',
         ],
-        links: [{ label: 'Metrolist desktop downloads', href: 'https://metrolist.cc/#platforms' }],
+        steps: [
+          'Open the download menu on metrolist.cc and choose Windows.',
+          'Download the EXE installer if you want a normal install with a Start menu shortcut, or the ZIP if you want a portable folder.',
+          'For the EXE, double-click it and follow the prompts. If Windows SmartScreen warns about an unrecognized app, click More info, then Run anyway (only do this for downloads from metrolist.cc or our official GitHub).',
+          'For the ZIP, right-click it, choose Extract All, and run Metrolist from the extracted folder instead of inside the ZIP preview.',
+        ],
+        links: [
+          { label: 'Metrolist desktop downloads', href: 'https://metrolist.cc/#platforms' },
+          { label: 'Windows install docs on GitHub', href: 'https://github.com/MetrolistGroup/Metrolist/blob/main/docs/install/windows.md' },
+        ],
       },
       {
         id: 'macos',
-        heading: 'macOS: pick Apple silicon or Intel',
+        heading: 'Install on macOS',
         paragraphs: [
-          'Click the Apple menu and open About This Mac. If you see an Apple M-series chip listed, grab the Apple silicon DMG; if you see Intel, grab the Intel DMG. Metrolist needs macOS 15 or newer.',
-          'Open the DMG, drag Metrolist into Applications, and approve the first-launch security prompt. Only install builds from this site or our official GitHub releases.',
+          'Metrolist needs macOS 15 or newer. First check which chip your Mac uses so you download the right file.',
         ],
-        links: [{ label: 'Mac download FAQ', href: 'https://metrolist.cc/faq' }],
+        steps: [
+          'Click the Apple menu in the top-left corner and open About This Mac. If it says Apple M1, M2, M3, or M4, pick Apple silicon. If it says Intel, pick Intel.',
+          'Download the matching DMG from metrolist.cc or our official GitHub Releases page.',
+          'Open the DMG and drag Metrolist into your Applications folder.',
+          'Open Metrolist from Applications. Because the app is not from the App Store, macOS may block the first launch. Open System Settings > Privacy & Security, scroll down, and click Open Anyway.',
+        ],
+        links: [
+          { label: 'Mac download FAQ', href: 'https://metrolist.cc/faq' },
+          { label: 'macOS install docs on GitHub', href: 'https://github.com/MetrolistGroup/Metrolist/blob/main/docs/install/macos.md' },
+        ],
       },
       {
         id: 'linux',
-        heading: 'Linux: AppImage and sign-in libraries',
+        heading: 'Install on Linux',
         paragraphs: [
-          'Download the AppImage for your CPU, mark it executable, and run it. Everything the desktop player needs is bundled inside, with no extra Kotlin or Java setup required.',
-          'If you want to sign in with Google, the built-in login window uses GTK3, WebKitGTK 4.1, and JavaScriptCore. If the sign-in window won’t open, check that those packages are installed on your distro. Even without them, the player itself works fine without signing in.',
+          'The official Linux download is a single AppImage file that works on most distros without installing Java or Kotlin.',
         ],
-        links: [{ label: 'Metrolist desktop and account FAQ', href: 'https://metrolist.cc/faq' }],
+        steps: [
+          'Download the x64 AppImage for standard PCs, or ARM64 for ARM devices.',
+          'Right-click the file, open Properties, and turn on Allow executing file as program (or run chmod +x on it in a terminal).',
+          'Double-click the AppImage to launch Metrolist.',
+        ],
+        points: [
+          'If the Google sign-in window opens blank or does not open, install your distro\'s GTK3 and WebKitGTK 4.1 packages. Even without them, Metrolist works fine without signing in.',
+          'Community packages are also documented in our GitHub Linux guide for Arch AUR, Flatpak, Homebrew, and Nix.',
+        ],
+        links: [
+          { label: 'Linux install docs on GitHub', href: 'https://github.com/MetrolistGroup/Metrolist/blob/main/docs/install/linux.md' },
+          { label: 'Metrolist desktop FAQ', href: 'https://metrolist.cc/faq' },
+        ],
       },
       {
         id: 'library-transfer',
-        heading: 'Bring your library over with a backup',
+        heading: 'Move your library from your phone to your computer',
         paragraphs: [
-          'In Settings > Backup & import, create a backup on your phone (or old PC) and restore it on your computer. It carries over your playlists, library, and supported settings, though not downloaded audio files. Restoring overwrites whatever library is already on the destination device, so back that one up first if you care about it.',
-          'Keep backup files private, since they can contain account credentials, and never attach them to public bug reports. Re-download any tracks you want offline on your computer.',
+          'Metrolist does not sync local libraries through a cloud server. To copy your playlists and settings over, move a backup file.',
         ],
+        steps: [
+          'On your phone or old computer, open Settings > Backup & import and create a backup file.',
+          'Copy that file to your new computer (for example by USB cable, AirDrop, LocalSend, or your own cloud drive).',
+          'Open Metrolist on your computer, go to Settings > Backup & import, and restore the file.',
+          'Download any songs you want offline on your computer.',
+        ],
+        warning: 'Restoring a backup replaces any library already on the destination computer, and backups do not include downloaded audio files. Keep the backup file private because it can contain account login tokens, and never upload it to public bug reports.',
         links: [{ label: 'Backup transfer and safety FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'other-desktop-apps',
-        heading: 'Other desktop apps worth a look',
+        heading: 'Other desktop apps to consider',
         paragraphs: [
-          'SimpMusic offers Windows, macOS, and Linux builds with lyric tools and listening stats. Spotube lets you plug in different music sources and metadata providers. FreeTube is a desktop YouTube player built around videos, local subscriptions, and playlists, which is great if you mostly watch live sets and music videos rather than managing a YouTube Music library.',
+          'If Metrolist is not quite what you want on desktop, these open-source apps are also popular.',
+        ],
+        points: [
+          'SimpMusic has Windows, macOS, and Linux builds with listening stats and lyrics tools.',
+          'Spotube uses plugins so you can choose your own music and metadata sources.',
+          'FreeTube is built for watching YouTube videos, concerts, and live sets with local subscriptions.',
         ],
         links: [
           { label: 'SimpMusic on GitHub', href: 'https://github.com/maxrave-dev/SimpMusic' },
@@ -118,40 +180,53 @@ export const PLATFORM_GUIDES: readonly Guide[] = [
     heading: 'Install Metrolist on iPhone and iPad',
     meta: {
       title: 'Metrolist for iOS · YouTube Music on iPhone and iPad',
-      description: 'How to install the Metrolist IPA on iOS 17 or newer using AltStore, SideStore, or Sideloadly, and how to keep your app signed.',
+      description: 'Plain step-by-step guide to sideloading the Metrolist IPA on iPhone or iPad with SideStore, AltStore, or Sideloadly, and keeping it working every week.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Metrolist works on iPhones and iPads running iOS 17 or newer. Because Apple doesn’t allow third-party YouTube clients on the App Store, you’ll sideload the IPA using AltStore, SideStore, or Sideloadly.',
+    intro: 'Apple does not allow third-party YouTube clients on the App Store, so on iPhone and iPad you install Metrolist by sideloading its IPA file. It takes a few minutes the first time, and after that you just refresh it once a week.',
     sections: [
       {
         id: 'get-the-ipa',
-        heading: 'Download the iOS IPA',
+        heading: 'Download the iPhone file (IPA)',
         paragraphs: [
-          'Open the download selector on this site, pick iOS, and save the unsigned IPA (Android APKs won’t work on iPhone). Your sideloading tool will sign it for your device.',
-          'Stick to the official download here or on GitHub. Random third-party signing sites mean trusting a stranger with both the app and your account.',
+          'iPhones and iPads use .ipa files, not Android .apk files. Only download Metrolist.ipa from metrolist.cc or our official GitHub Releases page.',
         ],
-        links: [{ label: 'Metrolist iOS download', href: 'https://metrolist.cc/#platforms' }],
+        warning: 'Skip random third-party signing websites that offer a "direct install" button. They require trusting a stranger with both the app and your account.',
+        links: [
+          { label: 'Metrolist iOS download', href: 'https://metrolist.cc/#platforms' },
+          { label: 'iOS install docs on GitHub', href: 'https://github.com/MetrolistGroup/Metrolist/blob/main/docs/install/ios.md' },
+        ],
       },
       {
         id: 'choose-a-tool',
         heading: 'Pick a sideloading tool',
         paragraphs: [
-          'AltStore Classic pairs with AltServer on your computer to install and refresh apps. SideStore only needs a computer for the first setup and can refresh right on your phone after that. Sideloadly installs from a computer and refreshes automatically whenever your phone is nearby.',
-          'SideStore has a few extra pairing and VPN steps during setup, so follow its official install guide first before loading the IPA.',
+          'You need a sideloading app to sign Metrolist with your Apple ID so your iPhone lets you open it. Pick one of these three tools.',
+        ],
+        points: [
+          'SideStore needs a computer once for setup, then refreshes right on your iPhone over Wi-Fi. Pick it if you are often away from a computer.',
+          'AltStore Classic pairs with AltServer on your Windows PC or Mac to install and refresh apps when you are on the same Wi-Fi.',
+          'Sideloadly installs from a Windows PC or Mac and refreshes automatically when your phone is nearby.',
         ],
         links: [
-          { label: 'AltStore Classic and AltServer', href: 'https://faq.altstore.io/altstore-classic/altserver' },
-          { label: 'SideStore installation guide', href: 'https://docs.sidestore.io/docs/installation/install' },
+          { label: 'SideStore setup guide', href: 'https://docs.sidestore.io/docs/installation/install' },
+          { label: 'AltStore Classic setup', href: 'https://faq.altstore.io/altstore-classic/altserver' },
           { label: 'Sideloadly FAQ', href: 'https://sideloadly.io/faq.html' },
         ],
       },
       {
         id: 'refresh-and-trust',
-        heading: 'Keep the app signed',
+        heading: 'Trust the app and refresh every 7 days',
         paragraphs: [
-          'With a free Apple ID, sideloaded apps expire after seven days and need a quick refresh. If you’re heading on a trip away from your computer, refresh right before you leave (or use SideStore so you can refresh on-device).',
-          'Follow iOS’s prompts to trust your developer certificate and turn on Developer Mode if asked. If Metrolist ever stops opening after seven days, refresh it instead of deleting it, because uninstalling wipes your local library and downloads.',
+          'With a free Apple ID, Apple makes sideloaded apps expire after 7 days. Refreshing resets that 7-day timer without touching your music or settings.',
         ],
+        steps: [
+          'Install Metrolist.ipa using SideStore, AltStore, or Sideloadly.',
+          'On your iPhone or iPad, open Settings > General > VPN & Device Management and tap Trust on your Apple ID profile.',
+          'If iOS asks for Developer Mode, turn it on in Settings > Privacy & Security > Developer Mode and restart your phone.',
+          'Refresh Metrolist at least once every 7 days (do it right before a trip if you will be away from your computer).',
+        ],
+        warning: 'If Metrolist stops opening after 7 days, do NOT delete the app. Deleting wipes your local library and offline downloads. Just refresh it in your sideloading tool and it will open again with all your data intact.',
         links: [
           { label: 'SideStore signing FAQ', href: 'https://docs.sidestore.io/docs/faq' },
           { label: 'Apple Developer Mode guide', href: 'https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device' },
@@ -161,8 +236,8 @@ export const PLATFORM_GUIDES: readonly Guide[] = [
         id: 'first-listen',
         heading: 'Set up your library',
         paragraphs: [
-          'You can jump straight in without signing into Google, or sign in whenever you want your YouTube Music playlists and liked songs. Premium-only audio quality still requires your own Premium subscription.',
-          'Moving a library over from Android or desktop? Export a backup in Settings > Backup & import and restore it on your iPhone or iPad. Restoring replaces the library on the destination device and doesn’t include downloaded audio files. Keep the backup file private too, since it can hold account credentials.',
+          'Open Metrolist and start playing right away without signing in, or sign in with Google if you want your YouTube Music playlists and liked songs. Premium-only audio quality still requires your own YouTube Music Premium plan.',
+          'Moving from Android or desktop? Export a backup in Settings > Backup & import on your old device and restore it on your iPhone or iPad. Remember that backups do not include downloaded audio files, restoring overwrites the destination library, and backup files should stay private.',
         ],
         links: [{ label: 'Metrolist accounts and backups FAQ', href: 'https://metrolist.cc/faq' }],
       },

@@ -113,6 +113,17 @@ const markdownLink = (label: string, href: string) => `[${escapeMarkdown(label)}
 
 export function guideMarkdown(guide: Guide) {
   const related = getRelatedGuides(guide.slug)
+  const renderSection = (section: Guide['sections'][number]) => {
+    const blocks = [
+      `## ${escapeMarkdown(section.heading)}`,
+      section.paragraphs.map(escapeMarkdown).join('\n\n'),
+      ...(section.warning ? [`> Important: ${escapeMarkdown(section.warning)}`] : []),
+      ...(section.steps?.length ? [section.steps.map((step, index) => `${index + 1}. ${escapeMarkdown(step)}`).join('\n')] : []),
+      ...(section.points?.length ? [section.points.map(point => `- ${escapeMarkdown(point)}`).join('\n')] : []),
+      ...(section.links?.length ? [section.links.map(link => `- ${markdownLink(link.label, link.href)}`).join('\n')] : []),
+    ]
+    return blocks.join('\n\n')
+  }
   return `# ${escapeMarkdown(guide.heading)}
 
 ${escapeMarkdown(guide.intro)}
@@ -122,9 +133,7 @@ ${escapeMarkdown(GUIDE_DISCLOSURE)}
 Source: ${SITE_URL}/guides/${guide.slug}
 Reviewed: ${GUIDE_REVIEW_DATE}
 
-${guide.sections.map(section => `## ${escapeMarkdown(section.heading)}
-
-${section.paragraphs.map(escapeMarkdown).join('\n\n')}${section.links?.length ? `\n\n${section.links.map(link => `- ${markdownLink(link.label, link.href)}`).join('\n')}` : ''}`).join('\n\n')}
+${guide.sections.map(renderSection).join('\n\n')}
 
 ${related.length ? `## Related guides\n\n${related.map(item => `- ${markdownLink(item.heading, `${SITE_URL}/guides/${item.slug}`)}`).join('\n')}\n\n` : ''}${markdownLink('All guides', `${SITE_URL}/guides`)}
 `

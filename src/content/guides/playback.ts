@@ -7,44 +7,61 @@ export const PLAYBACK_GUIDES: readonly Guide[] = [
     heading: 'Listen to YouTube Music with friends in Metrolist',
     meta: {
       title: 'Metrolist Listen Together · Shared YouTube Music playback',
-      description: 'How to start a Listen Together room, invite friends, join with a room code, and fix links or playback that falls out of sync.',
+      description: 'Simple steps to host or join a Listen Together room in Metrolist, share a room code, and fix links or playback that go out of sync.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Listen Together lets you and your friends hear the same track at the exact same moment. One person starts a room, sends an invite link or code, and everyone listens in sync without copying libraries between devices.',
+    intro: 'Listen Together lets you and your friends hear the same song at the exact same time. One person hosts a room, shares a link or code, and everyone stays in sync.',
     sections: [
       {
         id: 'create-a-room',
-        heading: 'Start a room',
+        heading: 'Start a room (for the host)',
         paragraphs: [
-          'Open Listen Together in Metrolist, tap Create Room, and send the invite link or room code to your friends.',
-          'Share the link only with people you want in the session, and check room settings to decide what guests can control. Guests can suggest songs for the shared queue. If your playback buttons are greyed out as a guest, it’s just the host’s room permissions, not a bug.',
+          'Only share your room link or code with people you want in the session.',
         ],
-        links: [{ label: 'Listen Together feature overview', href: 'https://metrolist.cc/#features' }],
+        steps: [
+          'Open Listen Together in Metrolist and tap Create Room.',
+          'Copy the invite link or room code and send it to your friends.',
+          'Open room settings if you want to control whether guests can pause, skip, or add songs to the queue.',
+        ],
+        points: [
+          'Guests can suggest songs for the shared queue. If a guest\'s play or skip buttons are greyed out, the host has not enabled guest controls.',
+        ],
+        links: [{ label: 'Listen Together overview', href: 'https://metrolist.cc/#features' }],
       },
       {
         id: 'join-with-a-code',
-        heading: 'Join by link or room code',
+        heading: 'Join a room (for guests)',
         paragraphs: [
-          'Tap the invite link on a device that has Metrolist installed. If it opens in your browser instead of the app, copy the room code, open Listen Together in Metrolist, tap Join Room, and paste it in.',
-          'On Android, automatic link opening depends on whether Metrolist is set to open supported links in system settings; on iOS, sideloading can affect deep links too. Pasting the code manually always works as a fallback.',
+          'The fastest way to join is to tap the invite link on a device that already has Metrolist installed. If your phone opens the link in a web browser instead, use the room code manually.',
         ],
-        links: [{ label: 'Listen Together invite and manual join page', href: 'https://metrolist.cc/listen' }],
+        steps: [
+          'Copy the room code from the message or browser page.',
+          'Open Metrolist and go to Listen Together.',
+          'Tap Join Room, paste the code, and join.',
+        ],
+        points: [
+          'On Android, automatic link opening depends on whether Metrolist is allowed to open supported links in system app settings. On iPhone, sideloaded apps can also open links in Safari instead. Pasting the code always works.',
+        ],
+        links: [{ label: 'Listen Together join page', href: 'https://metrolist.cc/listen' }],
       },
       {
         id: 'playback-and-connection',
-        heading: 'Everyone needs their own connection',
+        heading: 'How syncing works',
         paragraphs: [
-          'Listen Together syncs what’s playing and the timestamp, not the audio stream itself. Each person’s app loads the song from YouTube Music directly, so everyone needs a working internet connection.',
-          'If a track fails for one friend, check their connection or whether the song is blocked in their region. Give them a second to recover before spamming play/pause on the host device.',
+          'Listen Together only syncs which song is playing and the timestamp. Each person\'s device streams the audio directly from YouTube Music, so everyone needs their own internet connection.',
+          'If a track fails for one friend, check whether their internet dropped or the song is blocked in their country. Give them a few seconds to catch up instead of rapidly tapping play and pause.',
         ],
         links: [{ label: 'Metrolist playback FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'room-troubleshooting',
-        heading: 'When a room won’t connect',
+        heading: 'Quick fixes when a room will not connect',
         paragraphs: [
-          'If a room code isn’t accepted, ask the host for a fresh invite and make sure you’re on compatible versions of Metrolist. If you get disconnected, check your Wi-Fi or mobile data before messing with your library or reinstalling the app.',
-          'A sync server coordinates the room while you’re in it, while your local library stays on your device. Check the privacy policy for details, and leave the room whenever you want to go back to listening solo.',
+          'A sync server keeps the room matched while you are inside, and your personal library stays on your device. Leave the room any time to go back to solo listening.',
+        ],
+        points: [
+          'If a room code is rejected, ask the host for a fresh code and check that everyone is on a recent version of Metrolist.',
+          'If you keep disconnecting, check Wi-Fi or mobile data first. Do not clear app data or uninstall Metrolist, because that wipes your library and downloads.',
         ],
         links: [
           { label: 'Listen Together join page', href: 'https://metrolist.cc/listen' },
@@ -58,44 +75,60 @@ export const PLAYBACK_GUIDES: readonly Guide[] = [
     heading: 'Synced lyrics and translation in Metrolist',
     meta: {
       title: 'YouTube Music lyrics in Metrolist · Sync and translation',
-      description: 'How word-by-word lyrics, translations, and romanization work in Metrolist, plus how to switch sources or nudge timing when lyrics don’t line up.',
+      description: 'How word-synced lyrics, translations, and pronunciation guides work in Metrolist, and how to fix lyrics that do not match the song.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Metrolist highlights lyrics line by line, or word by word when a source includes word timestamps. You can also turn on translations to understand another language, or romanization to read how lyrics sound in Latin letters.',
+    intro: 'Metrolist can follow along with lyrics line by line or word by word, translate foreign songs into your language, and show pronunciation in Latin letters so you can sing along.',
     sections: [
       {
         id: 'lyric-timing',
-        heading: 'Plain, line-synced, and word-synced lyrics',
+        heading: 'Three types of lyrics you will see',
         paragraphs: [
-          'Plain lyrics are just text, line-synced lyrics jump line by line, and word-synced lyrics highlight each word as it’s sung. Which one you get depends on what the lyric source provides for that song.',
-          'If the timing feels off, open the lyrics menu and try another source. A different provider often has word timing or a cleaner match for that exact track.',
+          'The style you get depends on what the lyric provider has for that song.',
+        ],
+        points: [
+          'Plain lyrics show the full text without timing.',
+          'Line-synced lyrics highlight one line at a time as the song plays.',
+          'Word-synced lyrics highlight each word as it is sung.',
+          'If a song only has plain lyrics or bad timing, open the lyrics menu and switch to another lyric source.',
         ],
         links: [{ label: 'Metrolist synced lyrics overview', href: 'https://metrolist.cc/#features' }],
       },
       {
         id: 'translation',
-        heading: 'Translations and providers',
+        heading: 'Turn on lyrics translation',
         paragraphs: [
-          'Head to Settings > Lyrics to pick your target language and translation provider. Translations are great for catching the meaning of a song, though slang and wordplay don’t always carry over cleanly, so keeping the original lines visible helps.',
-          'If you plug in an external AI provider, check its API key, pricing, and privacy policy first: those providers send the lyric text to their servers rather than running locally on your device.',
+          'Translations help you follow what a song means, though slang and wordplay can be rough, so keeping the original lines visible helps.',
+        ],
+        steps: [
+          'Open Settings > Lyrics in Metrolist.',
+          'Pick your target language and choose a translation provider.',
+          'Open the lyrics screen on a song to view the translated lines.',
+        ],
+        points: [
+          'If you connect an external AI provider with your own API key, check its pricing and privacy policy first because the lyric text goes to that provider\'s servers.',
         ],
         links: [{ label: 'Metrolist privacy policy', href: 'https://metrolist.cc/privacy' }],
       },
       {
         id: 'romanization',
-        heading: 'Romanization for reading pronunciation',
+        heading: 'Read pronunciation with romanization',
         paragraphs: [
-          'Romanization writes out how non-Latin scripts sound using Latin letters. It’s handy for singing along to Japanese, Korean, or Russian tracks, though it shows pronunciation rather than meaning.',
-          'You can toggle it in Settings > Lyrics or straight from the lyrics menu. Results vary by language and method, and word-level highlighting still follows the original timed words when available.',
+          'Romanization writes out how non-Latin scripts like Japanese, Korean, or Russian sound using Latin letters. It helps you sing along, while translation tells you what the words mean.',
+          'Turn it on in Settings > Lyrics or straight from the lyrics menu. Word-by-word highlighting still works when the song has word timing.',
         ],
         links: [{ label: 'Metrolist lyrics features', href: 'https://metrolist.cc/#features' }],
       },
       {
         id: 'fix-a-mismatch',
-        heading: 'Fixing lyrics that are out of sync',
+        heading: 'Fix lyrics that are early, late, or wrong',
         paragraphs: [
-          'Live recordings, remixes, and music videos often have longer intros or different arrangements than the studio track. If the words don’t match the song at all, switch lyric sources or edit the title and artist used for the search.',
-          'If the words are right but show up a little early or late, nudge the lyrics offset in the lyrics menu. Just note that an offset shifts the whole song evenly. If the song’s structure is completely different, picking another lyric source is the better fix.',
+          'Live recordings, remixes, and music videos often have extra intros or different song lengths than the studio track.',
+        ],
+        points: [
+          'If the words are completely wrong, open the lyrics menu and try a different lyric provider, or edit the title and artist used for the search.',
+          'If the words are right but slightly early or late, use the lyrics offset slider in the lyrics menu to nudge the timing forward or back.',
+          'If lyrics drift halfway through the song, switching to another lyric source works better than an offset because an offset shifts the whole song by the same amount.',
         ],
         links: [{ label: 'Metrolist playback features', href: 'https://metrolist.cc/#features' }],
       },

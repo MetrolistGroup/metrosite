@@ -7,6 +7,9 @@ export type GuideSection = {
   id: string
   heading: string
   paragraphs: readonly string[]
+  warning?: string
+  steps?: readonly string[]
+  points?: readonly string[]
   links?: readonly { label: string; href: string }[]
 }
 
@@ -20,12 +23,12 @@ export type Guide = {
 
 export const GUIDE_INDEX_META: PageMeta = {
   title: 'YouTube Music app guides · Metrolist',
-  description: 'Pick the right YouTube Music app, install Metrolist on your phone or computer, and get help with offline downloads, Spotify imports, synced lyrics, and listening rooms.',
+  description: 'Plain-English guides for installing Metrolist, upgrading without losing downloads, listening offline, importing Spotify playlists, using synced lyrics, and comparing YouTube Music apps.',
   robots: PAGE_META.home.robots,
 }
 
-export const GUIDE_REVIEW_DATE = '2026-10-25'
-export const GUIDE_DISCLOSURE = 'Written by the Metrolist project. Third-party YouTube clients may violate YouTube’s Terms of Service and carry account risks.'
+export const GUIDE_REVIEW_DATE = '2026-12-03'
+export const GUIDE_DISCLOSURE = 'Written by the Metrolist project. Third-party YouTube clients may violate YouTube\'s Terms of Service and carry account risks.'
 
 const COMPARISON_GUIDES: readonly Guide[] = [
   {
@@ -33,52 +36,62 @@ const COMPARISON_GUIDES: readonly Guide[] = [
     heading: 'Metrolist vs ArchiveTune',
     meta: {
       title: 'Metrolist vs ArchiveTune · Platforms and features',
-      description: 'How Metrolist and ArchiveTune compare on device support, local files, lyrics, audio controls, playlist imports, and setup.',
+      description: 'Quick comparison of Metrolist and ArchiveTune covering devices, local music files, lyrics, audio controls, and switching safely.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Both Metrolist and ArchiveTune are open-source YouTube Music apps. In fact, ArchiveTune grew out of Metrolist. The main split comes down to where you listen and whether you play local files.',
+    intro: 'Both apps are free, open-source YouTube Music players, and ArchiveTune started from Metrolist. Pick Metrolist if you want the same app on phone and computer or want to listen with friends. Pick ArchiveTune if you only use Android and also play MP3 or FLAC files stored on your phone.',
     sections: [
       {
         id: 'devices',
-        heading: 'Start with the devices you use',
+        heading: 'Which devices each app works on',
         paragraphs: [
-          'Metrolist is built with Kotlin Multiplatform, so you get apps for Android 7+, iOS 17+, Windows 10+, macOS 15+ (Apple silicon and Intel), and Linux. If you want the same player on both your phone and your computer, Metrolist covers all of them. Exact features like casting can still vary slightly by platform, so check the release notes for your build.',
-          'ArchiveTune focuses on Android, built with Kotlin and Jetpack Compose. If you only listen on Android, it’s easy to try both side by side. If you need an iPhone, iPad, or desktop app, start with Metrolist.',
+          'The biggest difference is where you can install each app.',
+        ],
+        points: [
+          'Metrolist runs on Android 7+, iPhone and iPad, Windows 10+, macOS 15+, and Linux.',
+          'ArchiveTune is for Android only.',
+          'If you only use Android, you can install both and see which layout you prefer.',
         ],
         links: [
-          { label: 'Metrolist repository and supported platforms', href: 'https://github.com/MetrolistGroup/Metrolist' },
+          { label: 'Metrolist on GitHub', href: 'https://github.com/MetrolistGroup/Metrolist' },
           { label: 'ArchiveTune on GitHub', href: 'https://github.com/rukamori/ArchiveTune' },
         ],
       },
       {
         id: 'playback',
-        heading: 'Playback controls and lyrics',
+        heading: 'Music features and local files',
         paragraphs: [
-          'Both apps give you ad-free background play, synced lyrics, translations, and romanization (when a track has them). Metrolist also includes offline downloads and Listen Together rooms, where friends can suggest songs and stay in sync during a shared session.',
-          'ArchiveTune stands out on Android if you also keep local music files on your phone. It includes local-file playback, EBU R128 loudness normalization, crossfade, tempo and pitch controls, system equalizer support, and a bunch of player themes and gesture options. Metrolist has normalization, tempo and pitch controls, an equalizer, and its own player customization too, so it’s worth trying the specific controls you care about in each app.',
+          'Both apps block ads, keep playing with your screen locked, and show timed lyrics with translations and pronunciation guides. Both also include volume leveling, speed and pitch sliders, and an equalizer.',
+        ],
+        points: [
+          'Metrolist adds offline downloads across mobile and desktop, casting to speakers, and Listen Together rooms where friends play the same song in sync.',
+          'ArchiveTune adds playback for MP3 and FLAC files already stored on your Android phone, crossfade between tracks, and extra player themes and gestures.',
         ],
         links: [
-          { label: 'Metrolist features and overview', href: 'https://metrolist.cc/' },
+          { label: 'Metrolist features', href: 'https://metrolist.cc/' },
           { label: 'ArchiveTune feature list', href: 'https://github.com/rukamori/ArchiveTune#features' },
         ],
       },
       {
         id: 'library',
-        heading: 'Accounts, imports, and moving your library',
+        heading: 'Accounts, playlists, and backups',
         paragraphs: [
-          'In Metrolist, you can start listening without signing in, or connect your YouTube Music account whenever you want your playlists and library. ArchiveTune supports switching between multiple accounts and syncing playlists, liked songs, and subscriptions. Both support Spotify playlist import, Last.fm, ListenBrainz, and Discord Rich Presence. When you import a Spotify playlist into Metrolist, it matches each track on YouTube Music, so give it a quick skim in case a song is missing or pulled a live version.',
-          'To move your Metrolist library to another device, create a backup and restore it there. Backups skip downloaded audio files, and restoring overwrites the destination library, so back that one up first if you need it. Keep backup files private too, since they can hold account credentials.',
+          'You can use Metrolist without signing in, or sign in with Google to pull in your YouTube Music playlists and likes. ArchiveTune also lets you switch between multiple Google accounts. Both apps support Spotify playlist import, Last.fm, ListenBrainz, and Discord status.',
+          'To move a Metrolist library to another device, export a backup file in Settings > Backup & import and restore it on the new device.',
         ],
+        warning: 'Backups save your playlists and settings, not downloaded audio files. Restoring a backup replaces whatever library is already on that device, so back up that device first if you want to keep it. Never share backup files publicly because they can include your login info.',
         links: [{ label: 'Metrolist library and backup FAQ', href: 'https://metrolist.cc/faq' }],
       },
       {
         id: 'decision',
-        heading: 'Which one should you try?',
+        heading: 'Which one to pick, and how to upgrade safely',
         paragraphs: [
-          'Go with Metrolist if you want one app across mobile and desktop, or if you listen with friends in Listen Together rooms. Try ArchiveTune if you’re on Android and want local-file playback, crossfade, and extra player themes. Whichever you pick, download from official releases and back up your library first. On Android, newer Metrolist KMP builds install separately from the older Android app. Restore your backup and check everything before uninstalling the old one.',
-          'Remember that both are third-party clients: using them with YouTube may violate YouTube’s Terms of Service, and Premium-only audio quality still requires your own YouTube Music Premium subscription.',
+          'Pick Metrolist if you want phone and desktop apps or Listen Together rooms. Pick ArchiveTune if you want local Android music files, crossfade, and extra player customization.',
+          'Already on Metrolist 13.x on Android and moving to 14.x? Export a backup first, then install the official APK right over your existing app. Do not uninstall 13.x first. When the app comes from the same official source, Android updates it in place and keeps your offline downloads.',
+          'Both apps are third-party YouTube clients. Using them may violate YouTube\'s Terms of Service, and Premium-only audio quality still requires your own YouTube Music Premium plan.',
         ],
         links: [
+          { label: 'Upgrading from Metrolist 13.x on Android', href: 'https://metrolist.cc/guides/best-youtube-music-client-android-2026#switching-apps' },
           { label: 'Metrolist releases', href: 'https://github.com/MetrolistGroup/Metrolist/releases' },
           { label: 'ArchiveTune releases', href: 'https://github.com/rukamori/ArchiveTune/releases' },
           { label: 'YouTube Terms of Service', href: 'https://www.youtube.com/static?template=terms' },
@@ -91,58 +104,61 @@ const COMPARISON_GUIDES: readonly Guide[] = [
     heading: 'Metrolist vs YouTube Music',
     meta: {
       title: 'Metrolist vs YouTube Music · Features and membership',
-      description: 'How Metrolist compares with the official YouTube Music app on ads, background play, offline downloads, device support, and account trade-offs.',
+      description: 'Plain comparison between Metrolist and the official YouTube Music app for ads, background play, downloads, speakers, and account safety.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Metrolist is a free, open-source player for YouTube Music. Here’s how it stacks up against the official app: where a third-party client shines, and where the official app still wins.',
+    intro: 'Metrolist is a free, open-source player that streams from YouTube Music. Here is what you get with Metrolist compared to the official app, and when the official app is still the safer pick.',
     sections: [
       {
         id: 'membership',
-        heading: 'Playback and Music Premium',
+        heading: 'Ads, background play, and Premium',
         paragraphs: [
-          'In the official YouTube Music app, ad-free music, background play, and offline music downloads require a Music Premium subscription. Podcasts work a little differently: many play in the background or download for free, though they can still carry host-read or inserted ads. Exact perks vary by country and device.',
-          'Metrolist gives you ad-free background playback and lets you listen without even signing in. It doesn’t replace a paid subscription, though: it can’t unlock region-locked tracks, and Premium-only audio quality still requires your own YouTube Music Premium account.',
+          'In the official YouTube Music app, removing ads, playing with the screen off, and downloading music all require a paid Music Premium plan. Some podcasts play in the background or download for free, though they can still include ads.',
+          'Metrolist gives you ad-free playback, background play, and no-login listening for free. It does not replace a paid plan for everything, though. It cannot unlock songs blocked in your country, and Premium-only audio quality still needs your own YouTube Music Premium account.',
         ],
         links: [
-          { label: 'YouTube Music Premium benefits and podcast exceptions', href: 'https://support.google.com/youtubemusic/answer/9266556?hl=en' },
+          { label: 'YouTube Music Premium benefits', href: 'https://support.google.com/youtubemusic/answer/9266556?hl=en' },
           { label: 'Official background playback help', href: 'https://support.google.com/youtubemusic/answer/6313552?hl=en' },
-          { label: 'Metrolist overview and service notice', href: 'https://metrolist.cc/' },
+          { label: 'Metrolist overview', href: 'https://metrolist.cc/' },
         ],
       },
       {
         id: 'offline',
-        heading: 'Offline downloads for trips',
+        heading: 'Listening offline on trips',
         paragraphs: [
-          'The official app lets Music Premium subscribers download songs and playlists, as long as you reconnect to the internet at least once every 30 days to keep them active. Podcasts follow separate rules and some can’t be downloaded.',
-          'Metrolist lets you download songs and playlists on Android, iOS, and desktop. Just make sure they finish before you lose signal. Note that Metrolist backups copy your library and settings, not the downloaded audio itself, so you’ll need to re-download tracks on a new device. Restoring a backup also replaces the library already on that device, so back it up first if needed.',
+          'The official app lets Music Premium subscribers save songs for offline play, as long as the device goes online at least once every 30 days.',
+          'Metrolist lets you download songs and playlists on Android, iPhone, iPad, and desktop. Wait for downloads to reach 100% before you lose signal, and remember that backups do not copy downloaded audio files when you switch devices.',
         ],
         links: [
-          { label: 'Official music and podcast download rules', href: 'https://support.google.com/youtubemusic/answer/6313535?hl=en' },
-          { label: 'Metrolist offline listening and backup FAQ', href: 'https://metrolist.cc/faq' },
+          { label: 'Official download rules', href: 'https://support.google.com/youtubemusic/answer/6313535?hl=en' },
+          { label: 'Metrolist offline listening guide', href: 'https://metrolist.cc/guides/metrolist-offline-downloads' },
         ],
       },
       {
         id: 'devices',
-        heading: 'Speakers, cars, and other devices',
+        heading: 'Phones, computers, cars, and speakers',
         paragraphs: [
-          'Metrolist runs on Android, iOS, Windows, macOS, and Linux, with synced lyrics, playback controls, and Listen Together rooms. Casting is built in (Chromecast, DLNA, FCast), though support depends on your platform and speaker, so test it on your own setup first. On iOS, you’ll also need to sideload the IPA.',
-          'If seamless support for smart speakers, TVs, game consoles, or car infotainment systems is your top priority, check YouTube Music’s official supported-device list before switching.',
+          'Where you listen often decides which app fits better.',
+        ],
+        points: [
+          'Metrolist gives you native apps for Android, iOS, Windows, macOS, and Linux, plus Listen Together rooms and casting via Chromecast, DLNA, and FCast. On iPhone and iPad, you have to sideload it instead of using the App Store.',
+          'The official YouTube Music app has built-in support for smart speakers, TVs, game consoles, and car screens without extra setup.',
         ],
         links: [
           { label: 'YouTube Music supported devices', href: 'https://support.google.com/youtubemusic/answer/9231765?hl=en' },
-          { label: 'Metrolist platform releases', href: 'https://github.com/MetrolistGroup/Metrolist/releases' },
+          { label: 'Metrolist releases', href: 'https://github.com/MetrolistGroup/Metrolist/releases' },
         ],
       },
       {
         id: 'choice',
-        heading: 'Picking what fits you best',
+        heading: 'Which one should you use?',
         paragraphs: [
-          'Metrolist is a great fit if you want an open-source app, optional sign-in, Listen Together rooms, and deeper audio controls. The trade-off is that any third-party client relies on YouTube: upstream changes can temporarily break playback, and using one may violate YouTube’s Terms of Service. Being open source makes the code auditable, not immune to account risk.',
-          'Stick with the official app if guaranteed device integrations and official support matter most to you. Music Premium covers music only, while YouTube Premium bundles ad-free YouTube video too. Check local pricing directly in Google’s help pages.',
+          'Use Metrolist if you want a free open-source player, optional sign-in, synced lyrics, Listen Together rooms, and desktop apps. Keep in mind that YouTube changes can occasionally break third-party apps until an update comes out, and using a third-party app may violate YouTube\'s Terms of Service.',
+          'Use the official app if you want official support, App Store or Play Store updates, and guaranteed smart speaker or car integration.',
         ],
         links: [
           { label: 'Music Premium vs YouTube Premium', href: 'https://support.google.com/youtubemusic/answer/6305537?hl=en' },
-          { label: 'Metrolist project and notices', href: 'https://github.com/MetrolistGroup/Metrolist' },
+          { label: 'Metrolist on GitHub', href: 'https://github.com/MetrolistGroup/Metrolist' },
           { label: 'YouTube Terms of Service', href: 'https://www.youtube.com/static?template=terms' },
         ],
       },
@@ -153,17 +169,20 @@ const COMPARISON_GUIDES: readonly Guide[] = [
     heading: '10 YouTube Music clients and alternatives',
     meta: {
       title: '10 YouTube Music clients and alternatives · Metrolist',
-      description: 'A straightforward look at Metrolist, ArchiveTune, InnerTune, SimpMusic, Harmony Music, Musify, ViTune, Spotube, NewPipe, and FreeTube with links to each project.',
+      description: 'Plain summary of Metrolist, ArchiveTune, InnerTune, SimpMusic, Harmony Music, Musify, ViTune, Spotube, NewPipe, and FreeTube with links to each project.',
       robots: PAGE_META.home.robots,
     },
-    intro: 'Metrolist is first because it’s our app, but there are plenty of great open-source players out there. Here’s a quick rundown of ten options, from dedicated music clients to general YouTube players, with links straight to their repos.',
+    intro: 'Metrolist is first because we build it, but several other open-source apps are worth knowing about. Here is what each one is good at and what to watch out for, with links straight to the official GitHub pages.',
     sections: [
       {
         id: 'metrolist',
         heading: 'Metrolist',
         paragraphs: [
-          'Metrolist is our Kotlin Multiplatform YouTube Music player for Android 7+, iOS 17+, Windows 10+, macOS 15+ (Apple silicon and Intel), and Linux. It gives you no-login listening, ad-free background play, word-synced lyrics, offline downloads, and Listen Together rooms.',
-          'It’s a strong pick if you want the same music app on your phone and computer, or if you listen with friends. Casting varies by build and hardware, and moving your local library between devices uses manual backup and restore (without downloaded audio). Premium-only audio quality still requires your own YouTube Music Premium subscription.',
+          'Our app for Android 7+, iOS, Windows 10+, macOS 15+, and Linux. It gives you ad-free background play, offline downloads, word-by-word lyrics, and Listen Together rooms without requiring a Google login.',
+        ],
+        points: [
+          'Pick it if you want one music app across phone and computer, or want to listen in sync with friends.',
+          'Moving a local library between devices uses manual backup files, and backups do not include downloaded audio.',
         ],
         links: [{ label: 'Metrolist on GitHub', href: 'https://github.com/MetrolistGroup/Metrolist' }],
       },
@@ -171,8 +190,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'archivetune',
         heading: 'ArchiveTune',
         paragraphs: [
-          'ArchiveTune is an Android music app that mixes YouTube Music with local files stored on your phone. It includes ad-free background play, synced and translated lyrics, romanization, loudness normalization, tempo and pitch controls, crossfade, Spotify playlist import, Last.fm, ListenBrainz, and Discord integration.',
-          'Worth a look if you keep offline MP3/FLAC files on Android and like tweaking how the player looks and behaves. It also supports switching between multiple YouTube accounts.',
+          'An Android music app that plays both YouTube Music and local audio files already saved on your phone. It has synced and translated lyrics, crossfade, speed and pitch controls, Spotify import, Last.fm, ListenBrainz, and Discord status.',
+        ],
+        points: [
+          'Pick it if you keep MP3 or FLAC files on Android and want extra player themes.',
+          'It runs on Android only.',
         ],
         links: [{ label: 'ArchiveTune on GitHub', href: 'https://github.com/rukamori/ArchiveTune' }],
       },
@@ -180,8 +202,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'innertune',
         heading: 'InnerTune',
         paragraphs: [
-          'InnerTune is a Material 3 YouTube Music player for Android with search for songs, albums, videos, and playlists, optional sign-in, background play, caching and downloads, synced and translated lyrics, tempo/pitch controls, and Android Auto support.',
-          'A solid Android-only choice if you want a clean Material 3 player with those audio tools. Check the project’s version table before downloading, and note that Last.fm or ListenBrainz scrobbling relies on external scrobbler apps.',
+          'An Android player with a clean Material 3 layout, optional login, background play, downloads, synced and translated lyrics, speed and pitch controls, and Android Auto support.',
+        ],
+        points: [
+          'Pick it if you want a straightforward Material 3 player on Android.',
+          'Last.fm and ListenBrainz scrobbling require a separate scrobbler app.',
         ],
         links: [{ label: 'InnerTune on GitHub', href: 'https://github.com/z-huang/InnerTune' }],
       },
@@ -189,8 +214,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'simpmusic',
         heading: 'SimpMusic',
         paragraphs: [
-          'SimpMusic is a cross-platform YouTube Music client for Android, Windows, macOS, and Linux. It packs background playback, offline listening, word-by-word lyrics, listening stats, playlist imports, and audio effects.',
-          'Great if you love tracking your listening stats and care a lot about lyrics. Notice that it ships Full and FOSS variants (Full adds crash reporting and Last.fm scrobbling) and still calls itself beta with some desktop caveats, so skim the README before diving in.',
+          'A YouTube Music app for Android, Windows, macOS, and Linux with offline downloads, word-by-word lyrics, listening stats, playlist imports, and audio effects.',
+        ],
+        points: [
+          'Pick it if you want listening stats and detailed lyrics tools.',
+          'It ships in Full (with crash reporting and Last.fm) and FOSS builds, and desktop builds are still marked beta.',
         ],
         links: [{ label: 'SimpMusic on GitHub', href: 'https://github.com/maxrave-dev/SimpMusic' }],
       },
@@ -198,8 +226,10 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'harmony-music',
         heading: 'Harmony Music',
         paragraphs: [
-          'Harmony Music is a Flutter-based music player for Android, Windows, and Linux with no-login listening, background playback, caching and downloads, playlists, lyrics, an equalizer, YouTube link imports, and Piped playlist support.',
-          'One big heads-up: its repository README states that the project is no longer maintained. Existing users might still like it, but if you’re picking a daily driver today, keep in mind that future YouTube changes likely won’t get fixed.',
+          'A player for Android, Windows, and Linux with no-login listening, background playback, downloads, lyrics, an equalizer, and YouTube link imports.',
+        ],
+        points: [
+          'Its GitHub page states that the project is no longer maintained, so future YouTube changes may break it permanently.',
         ],
         links: [{ label: 'Harmony Music on GitHub', href: 'https://github.com/anandnet/Harmony-Music' }],
       },
@@ -207,8 +237,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'musify',
         heading: 'Musify',
         paragraphs: [
-          'Musify supports Android, with beta builds for Windows and Linux. It offers song search, offline listening, data import/export, Spotify playlist import, radio stations, lyrics, and an equalizer with presets, pulling from plugins and external sources.',
-          'A handy pick if radio stations and playlist imports are big parts of your listening routine. Desktop builds are still beta, so check the current release assets and review whichever plugins or sources you enable.',
+          'An Android app with beta builds for Windows and Linux. It includes search, offline listening, Spotify playlist import, radio stations, lyrics, and equalizer presets.',
+        ],
+        points: [
+          'Pick it if you like radio stations and importing playlists.',
+          'Desktop builds are beta, and music sources come from plugins you choose to enable.',
         ],
         links: [{ label: 'Musify on GitHub', href: 'https://github.com/gokadzev/Musify' }],
       },
@@ -216,8 +249,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'vitune',
         heading: 'ViTune',
         paragraphs: [
-          'ViTune is an Android player that handles both YouTube Music and local files on your phone, with background playback, offline caching, YouTube playlist import, editable lyrics, audio normalization, Android Auto, and direct YouTube link handling.',
-          'Nice if you mix local files with streaming or like fixing lyric mistakes yourself. Make sure you use the current bartoostveen repo (older 25huizengek1 links redirect there) so you get up-to-date builds.',
+          'An Android player that combines YouTube Music with local music files on your phone, with offline caching, editable lyrics, volume leveling, and Android Auto.',
+        ],
+        points: [
+          'Pick it if you mix local files with streaming or like editing lyrics yourself.',
+          'Use the current bartoostveen GitHub page so you get recent builds.',
         ],
         links: [{ label: 'ViTune on GitHub', href: 'https://github.com/bartoostveen/ViTune' }],
       },
@@ -225,8 +261,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'spotube',
         heading: 'Spotube',
         paragraphs: [
-          'Spotube has evolved into a plugin-based music player for Android, iOS (sideloaded), Windows, macOS, and Linux, where plugins supply metadata, playlists, and audio sources alongside synced lyrics and downloads.',
-          'Pick it if you want to mix and match your own music sources rather than sticking to one service. Check the plugins you install and make sure you’re on the current team-spotube repository, since older write-ups still describe its previous Spotify-plus-YouTube setup.',
+          'A plugin-based music player for Android, sideloaded iOS, Windows, macOS, and Linux. Plugins provide the music catalog, playlists, and audio streams.',
+        ],
+        points: [
+          'Pick it if you want to choose and combine your own music source plugins.',
+          'Older blog posts describe an older Spotify-plus-YouTube version, so check the current team-spotube page before installing.',
         ],
         links: [{ label: 'Spotube on GitHub', href: 'https://github.com/team-spotube/spotube' }],
       },
@@ -234,8 +273,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'newpipe',
         heading: 'NewPipe',
         paragraphs: [
-          'NewPipe is a lightweight, multi-service Android player covering YouTube, YouTube Music, SoundCloud, Bandcamp, PeerTube, and media.ccc.de. It supports background audio, video playback, downloads, account-free subscriptions, and local playlists.',
-          'Ideal if you bounce between videos and music across several platforms and want everything stored locally without an account. Because it doesn’t sync with a Google account, its playlists stay strictly on your phone. Also watch signing keys if you ever switch between F-Droid and GitHub builds.',
+          'A lightweight Android app for YouTube, YouTube Music, SoundCloud, Bandcamp, PeerTube, and media.ccc.de. It supports background audio, video, downloads, and local playlists without an account.',
+        ],
+        points: [
+          'Pick it if you switch between YouTube videos and music across several sites with everything saved locally.',
+          'Playlists stay on your phone only, and F-Droid builds cannot update directly over GitHub builds.',
         ],
         links: [{ label: 'NewPipe on GitHub', href: 'https://github.com/TeamNewPipe/NewPipe' }],
       },
@@ -243,8 +285,11 @@ const COMPARISON_GUIDES: readonly Guide[] = [
         id: 'freetube',
         heading: 'FreeTube',
         paragraphs: [
-          'FreeTube is a desktop YouTube player (currently in beta) for Windows 10+, macOS 12+, and Linux. It gives you ad-free viewing, local channel subscriptions and playlists without an account, multiple profiles, and external-player support.',
-          'A great desktop choice if you mostly watch live sets, concerts, and music videos from YouTube channels rather than managing a YouTube Music library. Keep in mind that YouTube still sees your network requests. Storing subscriptions locally helps with privacy, but it isn’t anonymous.',
+          'A desktop YouTube app for Windows 10+, macOS 12+, and Linux. It gives you ad-free video playback, local subscriptions, and local playlists without signing in.',
+        ],
+        points: [
+          'Pick it if you mostly watch concerts, live sets, and music videos on a computer.',
+          'It is built for YouTube videos rather than a YouTube Music library, and YouTube still sees your IP address when you stream.',
         ],
         links: [{ label: 'FreeTube on GitHub', href: 'https://github.com/FreeTubeApp/FreeTube' }],
       },

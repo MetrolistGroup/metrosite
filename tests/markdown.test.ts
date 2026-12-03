@@ -40,13 +40,22 @@ test('guide Markdown preserves headings, separate paragraphs, and escaped source
   const guide: Guide = {
     slug: 'fixture', heading: 'A [guide]', meta: GUIDE_INDEX_META, intro: 'Plain introduction',
     sections: [
-      { id: 'first', heading: 'First *section*', paragraphs: ['First paragraph', 'Literal <tag> & *text* $& $`'], links: [{ label: 'Source [one] <two>', href: 'https://example.com/a_(b)?x=1&y=<value> space' }] },
+      {
+        id: 'first', heading: 'First *section*', paragraphs: ['First paragraph', 'Literal <tag> & *text* $& $`'],
+        warning: 'Keep *backups* safe',
+        steps: ['First step', 'Second <step>'],
+        points: ['Bullet *point*'],
+        links: [{ label: 'Source [one] <two>', href: 'https://example.com/a_(b)?x=1&y=<value> space' }],
+      },
       { id: 'second', heading: 'Second section', paragraphs: ['Last paragraph'] },
     ],
   }
   const markdown = guideMarkdown(guide)
   expect(markdown).toStartWith('# A \\[guide\\]\n\nPlain introduction\n\n')
   expect(markdown).toContain('## First \\*section\\*\n\nFirst paragraph\n\nLiteral &lt;tag&gt; &amp; \\*text\\* $&amp; $\\`')
+  expect(markdown).toContain('> Important: Keep \\*backups\\* safe')
+  expect(markdown).toContain('1. First step\n2. Second &lt;step&gt;')
+  expect(markdown).toContain('- Bullet \\*point\\*')
   expect(markdown).toContain('- [Source \\[one\\] &lt;two&gt;](https://example.com/a_%28b%29?x=1&y=%3Cvalue%3E%20space)')
   expect(markdown).toContain('## Second section\n\nLast paragraph')
   expect(markdown).toEndWith(`[All guides](${SITE_URL}/guides)\n`)
