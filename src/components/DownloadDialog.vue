@@ -215,7 +215,7 @@ function formatSize(bytes?: number) {
               <template v-else>We couldn’t find a matching build in the latest release. Check all release files on GitHub instead.</template>
             </p>
             <div class="download-dialog__download-actions">
-              <a :href="selectedAsset?.browser_download_url || releasesUrl" class="btn btn-filled" target="_blank" rel="noopener noreferrer" @click="onDownload">
+              <a :href="selectedAsset?.browser_download_url || releasesUrl" class="btn btn-filled" :target="selectedAsset ? '_self' : '_blank'" rel="noopener noreferrer" @click="onDownload">
                 <span class="material-symbols-rounded" aria-hidden="true">download</span>
                 {{ selectedAsset?.name.toLowerCase().endsWith('.zip') ? 'Download portable ZIP' : selectedAsset ? `Download ${selectedPlatform.package}` : 'Browse release files' }}
               </a>
