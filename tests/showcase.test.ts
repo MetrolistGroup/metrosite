@@ -18,7 +18,6 @@ test('showcase resolves each view, platform and fold state', () => {
         `pixel-10-pro-fold-${folded ? 'folded' : 'unfolded'}-${view}-dark.webp`,
       ])
     }
-    expect(screenshotFiles('wear', view, 'windows', false)).toEqual(['wear-player.webp', 'wear-home.webp'])
   }
   const files = screenshotFiles('desktop', 'home', 'linux', false)
   const generic = { '/src/assets/kmp/desktop-home.webp': '/assets/desktop-home.webp' }

@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import wearPreview from '../assets/wear-preview.webp'
-import wearPreviewThumbnail from '../assets/wear-preview-thumb.webp?no-inline'
 import { findScreenshot, screenshotFiles, SHOWCASE_VIEWS, type DesktopPlatform, type ShowcaseDevice, type ShowcaseView } from '../content/showcase'
 
 const props = defineProps<{
@@ -39,17 +37,14 @@ watch(source, async (next, _previous, onCleanup) => {
 function onCaptureError(event: Event) {
   if ((event.target as HTMLImageElement).getAttribute('src') === displayedSource.value) failed.value = true
 }
-const screenName = computed(() => props.device === 'wear' ? 'Now Playing' : SHOWCASE_VIEWS.find(item => item.key === props.view)!.name)
-const platformName = computed(() => props.device === 'desktop' ? 'Desktop' : props.device === 'ios' ? 'iOS' : props.device === 'wear' ? 'Wear OS' : 'Android')
+const screenName = computed(() => SHOWCASE_VIEWS.find(item => item.key === props.view)!.name)
+const platformName = computed(() => props.device === 'desktop' ? 'Desktop' : props.device === 'ios' ? 'iOS' : 'Android')
 </script>
 
 <template>
   <div class="screen" :class="`screen--${device}`">
     <Transition name="screen-fade">
       <img v-if="displayedSource && !failed" :key="displayedSource" class="screen__capture" :src="displayedSource" :alt="`Metrolist ${screenName} on ${platformName}`" loading="lazy" decoding="async" @error="onCaptureError" />
-      <div v-else-if="device === 'wear'" class="watch-preview" role="img" aria-label="Illustrative Metrolist Now Playing screen on Wear OS">
-        <img :src="thumbnail ? wearPreviewThumbnail : wearPreview" alt="" />
-      </div>
       <div v-else class="screen__missing" role="img" :aria-label="`${screenName} capture for ${platformName} is not available`">
         <img src="/logo.svg" alt="" width="48" height="48" />
         <strong>{{ screenName }}</strong><span>Screenshot unavailable</span>
@@ -134,17 +129,6 @@ const platformName = computed(() => props.device === 'desktop' ? 'Desktop' : pro
 
 .screen--desktop .screen__missing > span {
   font-size: 2cqw;
-}
-
-.watch-preview {
-  height: 100%;
-  background: var(--md-sys-color-surface-container-lowest);
-}
-
-.watch-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 @media (prefers-reduced-motion: reduce) {
