@@ -1,4 +1,4 @@
-export type ShowcaseDevice = 'ios' | 'desktop' | 'android' | 'wear'
+export type ShowcaseDevice = 'ios' | 'desktop' | 'android'
 export const SHOWCASE_VIEWS = [
   { key: 'home', name: 'Home' },
   { key: 'library', name: 'Library' },
@@ -19,7 +19,6 @@ export function screenshotFiles(device: ShowcaseDevice, view: ShowcaseView, plat
     desktop: [`desktop-${platform}-${view}`, `desktop-${view}`],
     ios: [`ios-${view}`, `iphone-17-${view}-dark`],
     android: [`android-${folded ? '' : 'unfolded-'}${view}`, `pixel-10-pro-fold-${folded ? 'folded' : 'unfolded'}-${view}-dark`],
-    wear: ['wear-player', 'wear-home'],
   }[device]
   return stems.map(stem => `${stem}${thumbnail ? '-thumb' : ''}.webp`)
 }

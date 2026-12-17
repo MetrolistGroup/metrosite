@@ -398,7 +398,8 @@ export function parseTextMlx(input: string): LyricsDocument {
     document.agents![id.trim()] = { type: type.trim(), ...name.trim() ? { name: name.trim() } : {} }
   }
   for (const [id, color] of Object.entries(sectionValues(sections.agentcolors))) {
-    document.agents![id] = { type: 'person', ...document.agents![id], color }
+    const existing = document.agents![id]
+    document.agents![id] = { ...existing, type: existing?.type ?? 'person', color }
   }
   document.lines = parseTextLines(sections.lyrics, document)
   if (!document.lines.length) throw invalid()
