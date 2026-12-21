@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { FAQ_ITEMS, type FaqItem } from '../src/content/faq'
 import { GUIDES, GUIDE_INDEX_META, GUIDE_REVIEW_DATE } from '../src/content/guides'
-import { PAGE_META, REPO_URL, SITE_URL, type PageMeta } from '../src/content/site'
+import { PAGE_META, REPO_URL, SITE_URL, TRANSLATIONS_URL, type PageMeta } from '../src/content/site'
 import { SHARE_ID_PATHS, SHARE_PATHS } from '../src/content/share'
 import { faqMarkdown, guideMarkdown, guidesIndexMarkdown, homeMarkdown, llmsTxt, privacyMarkdown, syncMarkdown } from './markdown'
 import { guidesFeed } from './feed'
@@ -32,7 +32,7 @@ const ORGANIZATION = {
   name: 'Metrolist',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.svg`,
-  sameAs: ['https://github.com/MetrolistGroup', REPO_URL, 'https://hosted.weblate.org/projects/Metrolist/'],
+  sameAs: ['https://github.com/MetrolistGroup', REPO_URL, TRANSLATIONS_URL],
 }
 
 // Schema: https://schema.org/SoftwareApplication

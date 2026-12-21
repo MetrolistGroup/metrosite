@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://metrolist.cc'
 export const REPO_URL = 'https://github.com/MetrolistGroup/Metrolist'
+export const TRANSLATIONS_URL = 'https://crowdin.com/project/metrolist'
 
 // Shown in the footer, FAQ, and llms.txt; written for takedown reviewers as much as users.
 export const HOSTING_NOTICE = 'Metrolist does not host, upload, or distribute any music, videos, or other media. It plays streams directly from YouTube Music, just like the official website. It does not bypass DRM, and Premium-only features like higher audio quality still require your own YouTube Music Premium subscription.'

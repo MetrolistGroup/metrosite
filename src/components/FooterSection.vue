@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { HOSTING_NOTICE } from '../content/site'
+import { HOSTING_NOTICE, TRANSLATIONS_URL } from '../content/site'
 
 const links = [
   { label: 'Source', href: 'https://github.com/MetrolistGroup/Metrolist' },
   { label: 'Releases', href: 'https://github.com/MetrolistGroup/Metrolist/releases' },
   { label: 'Issues', href: 'https://github.com/MetrolistGroup/Metrolist/issues' },
-  { label: 'Translations', href: 'https://hosted.weblate.org/projects/Metrolist/' },
+  { label: 'Translations', href: TRANSLATIONS_URL },
   { label: 'Guides', href: '/guides' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Lyrics sync', href: '/sync' },

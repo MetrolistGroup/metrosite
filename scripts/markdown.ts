@@ -4,7 +4,7 @@ import { FEATURES } from '../src/content/features'
 import { GUIDES, GUIDE_COLLECTIONS, GUIDE_DISCLOSURE, GUIDE_INDEX_META, GUIDE_REVIEW_DATE, getRelatedGuides, type Guide } from '../src/content/guides'
 import { EXPORT_FORMATS } from '../src/content/lyrics/export'
 import { IMPORT_FORMATS } from '../src/content/lyrics/import'
-import { HOSTING_NOTICE, PAGE_META, REPO_URL as REPO, SITE_URL } from '../src/content/site'
+import { HOSTING_NOTICE, PAGE_META, REPO_URL as REPO, SITE_URL, TRANSLATIONS_URL } from '../src/content/site'
 
 // shortcut: conversion covers simple legal markup (headings, paragraphs, lists, links, bold); use a parser if templates get nested.
 export function htmlToMarkdown(html: string) {
@@ -181,7 +181,7 @@ ${GUIDES.map(guide => `- ${markdownLink(guide.heading, `${SITE_URL}/guides/${gui
 - [Source code](${REPO})
 - [Latest release](${REPO}/releases/latest)
 - [Issue tracker](${REPO}/issues)
-- [Translations](https://hosted.weblate.org/projects/Metrolist/)
+- [Translations](${TRANSLATIONS_URL})
 `
 }
 

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PAGE_META, REPO_URL, SITE_URL } from '../src/content/site'
+import { PAGE_META, REPO_URL, SITE_URL, TRANSLATIONS_URL } from '../src/content/site'
 import { SHARE_ID_PATHS, SHARE_PATHS } from '../src/content/share'
 import { GUIDES, GUIDE_INDEX_META, GUIDE_REVIEW_DATE } from '../src/content/guides'
 
@@ -146,6 +146,7 @@ for (const ending of [' />', '/>', '>']) {
           }
         }
       }
+      expect(schemas.find(schema => schema['@type'] === 'Organization')!.sameAs).toContain(TRANSLATIONS_URL)
       const app = schemas.find(schema => schema['@type'] === 'SoftwareApplication')!
       expect(app['@id']).toBe(`${SITE_URL}/#app`)
       expect(app.description).toBe(PAGE_META.home.description + tokens)
@@ -176,6 +177,7 @@ for (const ending of [' />', '/>', '>']) {
       const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
       expect([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).toEqual(indexable.map(([, path]) => SITE_URL + path))
       const llms = await readFile(join(dist, 'llms.txt'), 'utf8')
+      expect(llms).toContain(`(${TRANSLATIONS_URL})`)
       expect(llms).toContain(`(${SITE_URL}/guides)`)
       expect(llms).toContain(`(${SITE_URL}/feed.xml)`)
       const feed = await readFile(join(dist, 'feed.xml'), 'utf8')
