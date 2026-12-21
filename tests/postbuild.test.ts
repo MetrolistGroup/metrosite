@@ -160,7 +160,16 @@ for (const ending of [' />', '/>', '>']) {
         const json = await readFile(join(dist, `${file}.json`), 'utf8')
         expect(Buffer.byteLength(json)).toBeLessThanOrEqual(3000)
         const embed = JSON.parse(json)
-        if (file === 'discord-embed') expect(embed.component.components.at(-1).components[0].content).toBe(`### Ad-free YouTube Music\n${PAGE_META.home.description}${tokens}`)
+        if (file === 'discord-embed') {
+          const [header, divider, actions] = embed.component.components
+          expect(embed.component.components).toHaveLength(3)
+          expect(header.components).toEqual([{ type: 10, content: `## [Metrolist](${SITE_URL}/)\nAd-free YouTube Music on mobile and desktop.` }])
+          expect(header.accessory.url).toBe(`${SITE_URL}/`)
+          expect(divider.type).toBe(14)
+          expect(actions.components.map((action: { url: string }) => action.url)).toEqual([
+            `${REPO_URL}/releases/latest`, REPO_URL, `${SITE_URL}/faq`, `${SITE_URL}/privacy`,
+          ])
+        }
       }
       const headers = await readFile(join(dist, '_headers'), 'utf8')
       expect(headers).not.toContain('/assets/*')
