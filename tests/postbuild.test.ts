@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PAGE_META, REPO_URL, SITE_URL } from '../src/content/site'
+import { PAGE_META, REPO_URL, SITE_URL, TRANSLATIONS_URL } from '../src/content/site'
 import { SHARE_ID_PATHS, SHARE_PATHS } from '../src/content/share'
 import { GUIDES, GUIDE_INDEX_META, GUIDE_REVIEW_DATE } from '../src/content/guides'
 
@@ -36,7 +36,7 @@ async function fixture(template: string, check: (dir: string, result: ReturnType
     await mkdir(join(dir, 'dist-ssr'))
     await writeFile(join(dir, 'dist/index.html'), template)
     await writeFile(join(dir, 'dist/.vite/ssr-manifest.json'), JSON.stringify(Object.fromEntries(routes.map(([file, path]) => [path === '/404' ? '/__not-found' : path, [preload, `/assets/${file}.css`, `/assets/${file}.js`]]))))
-    for (const stem of ['desktop-player', 'desktop-home', 'pixel-10-pro-fold-folded-player-dark', 'iphone-17-player-dark']) {
+    for (const stem of ['desktop-player', 'desktop-home', 'android-player', 'ios-player']) {
       await writeFile(join(dir, `dist/assets/${stem}-fixture.webp`), '')
     }
     await writeFile(join(dir, 'dist-ssr/entry-server.js'), `export const render = async (path) => ({
@@ -146,6 +146,7 @@ for (const ending of [' />', '/>', '>']) {
           }
         }
       }
+      expect(schemas.find(schema => schema['@type'] === 'Organization')!.sameAs).toContain(TRANSLATIONS_URL)
       const app = schemas.find(schema => schema['@type'] === 'SoftwareApplication')!
       expect(app['@id']).toBe(`${SITE_URL}/#app`)
       expect(app.description).toBe(PAGE_META.home.description + tokens)
@@ -159,7 +160,16 @@ for (const ending of [' />', '/>', '>']) {
         const json = await readFile(join(dist, `${file}.json`), 'utf8')
         expect(Buffer.byteLength(json)).toBeLessThanOrEqual(3000)
         const embed = JSON.parse(json)
-        if (file === 'discord-embed') expect(embed.component.components.at(-1).components[0].content).toBe(`### Ad-free YouTube Music\n${PAGE_META.home.description}${tokens}`)
+        if (file === 'discord-embed') {
+          const [header, divider, actions] = embed.component.components
+          expect(embed.component.components).toHaveLength(3)
+          expect(header.components).toEqual([{ type: 10, content: `## [Metrolist](${SITE_URL}/)\nAd-free YouTube Music on mobile and desktop.` }])
+          expect(header.accessory.url).toBe(`${SITE_URL}/`)
+          expect(divider.type).toBe(14)
+          expect(actions.components.map((action: { url: string }) => action.url)).toEqual([
+            `${REPO_URL}/releases/latest`, REPO_URL, `${SITE_URL}/faq`, `${SITE_URL}/privacy`,
+          ])
+        }
       }
       const headers = await readFile(join(dist, '_headers'), 'utf8')
       expect(headers).not.toContain('/assets/*')
@@ -176,6 +186,7 @@ for (const ending of [' />', '/>', '>']) {
       const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
       expect([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).toEqual(indexable.map(([, path]) => SITE_URL + path))
       const llms = await readFile(join(dist, 'llms.txt'), 'utf8')
+      expect(llms).toContain(`(${TRANSLATIONS_URL})`)
       expect(llms).toContain(`(${SITE_URL}/guides)`)
       expect(llms).toContain(`(${SITE_URL}/feed.xml)`)
       const feed = await readFile(join(dist, 'feed.xml'), 'utf8')

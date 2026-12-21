@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { FAQ_ITEMS, type FaqItem } from '../src/content/faq'
 import { GUIDES, GUIDE_INDEX_META, GUIDE_REVIEW_DATE } from '../src/content/guides'
-import { PAGE_META, REPO_URL, SITE_URL, type PageMeta } from '../src/content/site'
+import { PAGE_META, REPO_URL, SITE_URL, TRANSLATIONS_URL, type PageMeta } from '../src/content/site'
 import { SHARE_ID_PATHS, SHARE_PATHS } from '../src/content/share'
 import { faqMarkdown, guideMarkdown, guidesIndexMarkdown, homeMarkdown, llmsTxt, privacyMarkdown, syncMarkdown } from './markdown'
 import { guidesFeed } from './feed'
@@ -20,8 +20,8 @@ const assetUrl = (stem: string) => {
 const SCREENSHOTS = {
   desktop: assetUrl('desktop-player'),
   desktopHome: assetUrl('desktop-home'),
-  android: assetUrl('pixel-10-pro-fold-folded-player-dark'),
-  ios: assetUrl('iphone-17-player-dark'),
+  android: assetUrl('android-player'),
+  ios: assetUrl('ios-player'),
 }
 
 // Schema: https://schema.org/Organization
@@ -32,7 +32,7 @@ const ORGANIZATION = {
   name: 'Metrolist',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.svg`,
-  sameAs: ['https://github.com/MetrolistGroup', REPO_URL, 'https://hosted.weblate.org/projects/Metrolist/'],
+  sameAs: ['https://github.com/MetrolistGroup', REPO_URL, TRANSLATIONS_URL],
 }
 
 // Schema: https://schema.org/SoftwareApplication
@@ -264,29 +264,13 @@ const embed = (path: string, heading: string, body: string, buttons: ReturnType<
   },
 })
 const download = button('Download', `${REPO_URL}/releases/latest`)
-const text = (content: string) => ({ type: 10, content })
-const gallery = [
-  [SCREENSHOTS.desktopHome, 'Metrolist home on desktop'],
-  [SCREENSHOTS.desktop, 'Metrolist player on desktop'],
-  [SCREENSHOTS.android, 'Metrolist player on Android'],
-]
-const home = {
-  component: {
-    type: 17,
-    accent_color: 14268927,
-    components: [
-      { type: 9, components: [text(`## [Metrolist](${SITE_URL}/)\nMusic without the noise · Phone to desktop`)], accessory: button('Open', `${SITE_URL}/`) },
-      { type: 12, items: gallery.map(([url, description]) => ({ media: { url }, description })) },
-      text('*Home and player on desktop and Android*'),
-      { type: 14, divider: true, spacing: 1 },
-      { type: 1, components: [button('Download', `${REPO_URL}/releases/latest`), button('Source', REPO_URL), button('FAQ', `${SITE_URL}/faq`), button('Privacy', `${SITE_URL}/privacy`)] },
-      { type: 14, divider: true, spacing: 1 },
-      { type: 9, components: [text(`### Ad-free YouTube Music\n${PAGE_META.home.description}`)], accessory: { type: 11, media: { url: `${SITE_URL}/icons/youtube-music.webp` }, description: 'YouTube Music' } },
-    ],
-  },
-}
 const embeds = {
-  'discord-embed.json': home,
+  'discord-embed.json': embed('/', 'Metrolist', 'Ad-free YouTube Music on mobile and desktop.', [
+    download,
+    button('Source', REPO_URL),
+    button('FAQ', `${SITE_URL}/faq`),
+    button('Privacy', `${SITE_URL}/privacy`),
+  ]),
   'discord-embed-faq.json': embed('/faq', 'Metrolist FAQ', PAGE_META.faq.description, [download, button('Home', `${SITE_URL}/`)]),
   'discord-embed-privacy.json': embed('/privacy', 'Metrolist privacy policy', PAGE_META.privacy.description, [button('Home', `${SITE_URL}/`), button('Source', REPO_URL)]),
 }
