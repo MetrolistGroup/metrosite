@@ -36,7 +36,7 @@ async function fixture(template: string, check: (dir: string, result: ReturnType
     await mkdir(join(dir, 'dist-ssr'))
     await writeFile(join(dir, 'dist/index.html'), template)
     await writeFile(join(dir, 'dist/.vite/ssr-manifest.json'), JSON.stringify(Object.fromEntries(routes.map(([file, path]) => [path === '/404' ? '/__not-found' : path, [preload, `/assets/${file}.css`, `/assets/${file}.js`]]))))
-    for (const stem of ['desktop-player', 'desktop-home', 'pixel-10-pro-fold-folded-player-dark', 'iphone-17-player-dark']) {
+    for (const stem of ['desktop-player', 'desktop-home', 'android-player', 'ios-player']) {
       await writeFile(join(dir, `dist/assets/${stem}-fixture.webp`), '')
     }
     await writeFile(join(dir, 'dist-ssr/entry-server.js'), `export const render = async (path) => ({

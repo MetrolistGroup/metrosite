@@ -20,8 +20,8 @@ const assetUrl = (stem: string) => {
 const SCREENSHOTS = {
   desktop: assetUrl('desktop-player'),
   desktopHome: assetUrl('desktop-home'),
-  android: assetUrl('pixel-10-pro-fold-folded-player-dark'),
-  ios: assetUrl('iphone-17-player-dark'),
+  android: assetUrl('android-player'),
+  ios: assetUrl('ios-player'),
 }
 
 // Schema: https://schema.org/Organization

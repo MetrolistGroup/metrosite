@@ -5,8 +5,8 @@ import ShowcaseScreen from './ShowcaseScreen.vue'
 
 const previews = [
   { device: 'desktop', name: 'Desktop', detail: 'Windows/Linux/macOS', icon: 'desktop_windows', ratio: '1920 / 1000' },
-  { device: 'android', name: 'Android', detail: 'Android 7 and newer', icon: 'android', ratio: '1272 / 2772' },
-  { device: 'ios', name: 'iOS', detail: 'iOS 17 and newer', icon: 'apple', ratio: '1170 / 2532' },
+  { device: 'android', name: 'Android', detail: 'Android 7 and newer', icon: 'android', ratio: '1080 / 2392' },
+  { device: 'ios', name: 'iOS', detail: 'iOS 17 and newer', icon: 'apple', ratio: '738 / 1600' },
 ] as const
 const view = ref<ShowcaseView>('home')
 const dialogView = ref<ShowcaseView>('home')
@@ -15,7 +15,6 @@ const fullScreen = ref<InstanceType<typeof ShowcaseScreen>>()
 const dialog = ref<HTMLDialogElement>()
 const selectedDevice = ref<ShowcaseDevice>('desktop')
 const selected = computed(() => previews.find(item => item.device === selectedDevice.value)!)
-const screenProps = computed(() => ({ view: view.value, platform: 'windows' as const, folded: true }))
 const dialogContentMounted = ref(false)
 let previousOverflow = ''
 
@@ -54,7 +53,7 @@ onBeforeUnmount(() => { if (dialog.value?.open) restoreScroll() })
             <span class="preview-tile__detail">{{ preview.detail }}</span>
           </figcaption>
           <button class="preview-tile__screen" type="button" :aria-label="`Enlarge ${preview.name} app preview`" aria-haspopup="dialog" @click="openScreenshot(preview.device)">
-            <ShowcaseScreen :device="preview.device" v-bind="screenProps" thumbnail aria-hidden="true" />
+            <ShowcaseScreen :device="preview.device" :view="view" thumbnail aria-hidden="true" />
           </button>
         </figure>
       </div>
@@ -64,7 +63,7 @@ onBeforeUnmount(() => { if (dialog.value?.open) restoreScroll() })
   <Teleport to="body">
     <dialog ref="dialog" class="site-dialog preview-dialog" :aria-label="`${selected.name} · ${viewName} preview`" @close="restoreScroll" @click="(event) => { if (event.target === dialog) dialog?.close() }">
       <form method="dialog" class="preview-dialog__close"><button class="icon-button" aria-label="Close dialog" autofocus><span class="material-symbols-rounded" aria-hidden="true">close</span></button></form>
-      <div class="preview-dialog__screen" :style="{ '--preview-ratio': selected.ratio }"><ShowcaseScreen v-if="dialogContentMounted" ref="fullScreen" :key="`${selectedDevice}-${dialogView}`" :device="selectedDevice" :view="dialogView" platform="windows" folded /></div>
+      <div class="preview-dialog__screen" :style="{ '--preview-ratio': selected.ratio }"><ShowcaseScreen v-if="dialogContentMounted" ref="fullScreen" :key="`${selectedDevice}-${dialogView}`" :device="selectedDevice" :view="dialogView" /></div>
       <a v-if="fullScreen?.originalSource" class="preview-dialog__original" :href="fullScreen.originalSource" target="_blank" rel="noopener">Open full image in a new tab</a>
     </dialog>
   </Teleport>

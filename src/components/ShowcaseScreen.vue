@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { findScreenshot, screenshotFiles, SHOWCASE_VIEWS, type DesktopPlatform, type ShowcaseDevice, type ShowcaseView } from '../content/showcase'
+import { screenshotPath, SHOWCASE_VIEWS, type ShowcaseDevice, type ShowcaseView } from '../content/showcase'
 
 const props = defineProps<{
   device: ShowcaseDevice
   view: ShowcaseView
-  platform: DesktopPlatform
-  folded: boolean
   thumbnail?: boolean
 }>()
 
 // Discover supplied captures without requesting missing files or inlining images into JS.
 const assets = import.meta.glob<string>('/src/assets/kmp/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const source = computed(() => {
-  const fullSize = screenshotFiles(props.device, props.view, props.platform, props.folded)
-  return findScreenshot(props.thumbnail ? [...screenshotFiles(props.device, props.view, props.platform, props.folded, true), ...fullSize] : fullSize, assets)
+  const fullSize = assets[screenshotPath(props.device, props.view)]
+  return props.thumbnail ? assets[screenshotPath(props.device, props.view, true)] ?? fullSize : fullSize
 })
 const displayedSource = ref(source.value)
 const failed = ref(false)

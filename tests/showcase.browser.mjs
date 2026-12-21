@@ -101,7 +101,7 @@ try {
   await page.getByRole('button', { name: 'Enlarge Android app preview' }).click()
   await page.waitForTimeout(50)
   assert.deepEqual(await page.locator('.preview-dialog').evaluate(element => element.getAnimations({ subtree: true }).map(animation => animation.transitionProperty).filter(property => property !== 'opacity')), [], 'reduced motion keeps only opacity fades')
-  assert.match(await page.locator('.preview-dialog__screen img').getAttribute('src'), /folded-player/)
+  assert.match(await page.locator('.preview-dialog__screen img').getAttribute('src'), /android-player/)
   await page.keyboard.press('Escape')
 
   await page.getByRole('button', { name: 'Enlarge iOS app preview' }).focus()
